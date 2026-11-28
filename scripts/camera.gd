@@ -33,10 +33,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	print("position: ", global_position)
-	print("offset: ", offset)
-	print("narm position:", narm.global_position)
-	print("status: ", status)
+	#print("position: ", global_position)
+	#print("offset: ", offset)
+	#print("narm position:", narm.global_position)
+	#print("status: ", status)
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()
 	var new_pan_direction: Vector2 = get_pan_direction(mouse_pos)
 	
@@ -46,6 +46,9 @@ func _process(delta: float) -> void:
 	# Check if we should now anchor - if narm leg grabbed or there is a pan direction
 	elif narm_leg_grabbed or new_pan_direction != Vector2.ZERO:
 		status = Status.ANCHORED
+		#status = Status.TRACKING_NARM
+		
+
 	else:
 		status = Status.TRACKING_NARM
 	

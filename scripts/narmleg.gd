@@ -9,9 +9,9 @@ enum Side { LEFT, RIGHT }
 @export var hinge_joint : PinJoint2D 
 @export var kick_impulse : float = 2000     # one-time burst on press (mass * speed)
 @export var spring_strength : float = 40.0   # higher = snappier, springier
-@export var damping : float = 1.0            # lower = more bounce, higher = smoother
-@export var hold_force : float = 20000.0      # hard cap on the sustained pull
-@export var kick_cooldown : float = 1.0   # seconds before the kick can fire again
+@export var damping : float = 1           # lower = more bounce, higher = smoother
+@export var hold_force : float = 10000.0      # hard cap on the sustained pull
+@export var kick_cooldown : float = 200.0   # seconds before the kick can fire again
 @export var other_leg : RigidBody2D          
 
 
@@ -32,7 +32,9 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	state.apply_central_force(-state.total_gravity * mass)
 
 	var force := to_target * spring_strength - state.linear_velocity * damping * mass
-	state.apply_central_force(force.limit_length(hold_force))
+	state.apply_central_force(force.limit_length(hold_force * mass))
+
+	print("Mouse: ", get_global_mouse_position(), " | Body: ", state.transform.origin, " | Force: ", force.limit_length(hold_force))
 
 
 func _my_button() -> MouseButton:
@@ -46,7 +48,7 @@ func _input(event: InputEvent) -> void:
 			if other_leg:
 				#make the other leg really heavy
 				other_leg.set_meta("base_mass", other_leg.mass)
-				other_leg.mass = other_leg.mass * 100.0
+				other_leg.mass = other_leg.mass * 10.0
 			held = true
 			if hinge_joint:
 				hinge_joint.node_b = NodePath("")
@@ -56,10 +58,10 @@ func _input(event: InputEvent) -> void:
 			if other_leg and other_leg.has_meta("base_mass"):
 				other_leg.mass = other_leg.get_meta("base_mass")
 			# The leg may still be inside a hinge area, where body_entered won't fire again
-			for area in get_tree().get_nodes_in_group("hinge"):
-				if area.overlaps_body(self):
-					attach_to(area)
-					break
+			#for area in get_tree().get_nodes_in_group("hinge"):
+				#if area.overlaps_body(self):
+					#attach_to(area)
+					#break
 
 
 func attach_to(hinge: Area2D) -> void:

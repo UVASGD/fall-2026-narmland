@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://3hbd5h5m2nwd" path="res://assets/icon.svg" id="1_hqaa3"]
 [ext_resource type="Texture2D" uid="uid://bw3pomlwsqeka" path="res://assets/narmland_tile_set.png" id="2_btyyc"]
+[ext_resource type="Texture2D" uid="uid://b75drk2vhpei8" path="res://assets/narmland_cosmetics_tile_set.png" id="3_btyyc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5rfim"]
 texture = ExtResource("1_hqaa3")
@@ -94,8 +95,25 @@ texture_region_size = Vector2i(128, 128)
 2:4/0 = 0
 2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7x14k"]
+texture = ExtResource("3_btyyc")
+texture_region_size = Vector2i(128, 180)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+
 [resource]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_5rfim")
 sources/1 = SubResource("TileSetAtlasSource_6n06g")
+sources/3 = SubResource("TileSetAtlasSource_7x14k")

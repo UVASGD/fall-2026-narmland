@@ -58,10 +58,10 @@ func _input(event: InputEvent) -> void:
 			if other_leg and other_leg.has_meta("base_mass"):
 				other_leg.mass = other_leg.get_meta("base_mass")
 			# The leg may still be inside a hinge area, where body_entered won't fire again
-			#for area in get_tree().get_nodes_in_group("hinge"):
-				#if area.overlaps_body(self):
-					#attach_to(area)
-					#break
+			for area in get_tree().get_nodes_in_group("hinge"):
+				if area.overlaps_body(self):
+					attach_to(area)
+					break
 
 
 func attach_to(hinge: Area2D) -> void:

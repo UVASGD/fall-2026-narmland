@@ -16,7 +16,6 @@ func _process(delta: float) -> void:
 	pass
 
 
-
 func _on_body_entered(body: Node2D) -> void:
 	var active_narm = body.get_node_or_null("../")
 	if not active_narm:
@@ -40,6 +39,7 @@ func _on_body_entered(body: Node2D) -> void:
 		if is_instance_valid(joint):
 			joint.global_position = global_position
 			joint.node_b = get_parent().get_path()
+
 
 func _on_body_exited(body: Node2D) -> void:
 	if not ("hinge_joint" in body) or body.hinge_joint == null:

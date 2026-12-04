@@ -6,6 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://fxoic5u7ywpn" path="res://scenes/hinge.tscn" id="2_r4wdr"]
 [ext_resource type="TileSet" uid="uid://csrnfdpwy2q1a" path="res://assets/new_tile_set.tres" id="4_5rfim"]
 [ext_resource type="PackedScene" uid="uid://k11rt806ythl" path="res://scenes/potato.tscn" id="6_4p75b"]
+[ext_resource type="Script" uid="uid://skuxkppljb3y" path="res://scenes/potato_respawn_area.gd" id="7_4p75b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3g0d"]
+size = Vector2(762, 20)
 
 [node name="LevelOne" type="Node2D" unique_id=1595829608]
 script = ExtResource("1_t18mc")
@@ -136,3 +140,21 @@ position = Vector2(7605, -2103)
 
 [node name="potato22" parent="." unique_id=1688193196 instance=ExtResource("6_4p75b")]
 position = Vector2(7378, -2364)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=404264781]
+position = Vector2(1319, -371)
+script = ExtResource("7_4p75b")
+potato_scene = ExtResource("6_4p75b")
+respawn_position_x = 1742
+respawn_position_y = -1102
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1816737707]
+position = Vector2(347, 104)
+shape = SubResource("RectangleShape2D_b3g0d")
+
+[node name="potato23" parent="." unique_id=105258429 instance=ExtResource("6_4p75b")]
+position = Vector2(1742, -1102)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]

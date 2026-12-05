@@ -434,7 +434,6 @@ grab_damping = 10.0
 position = Vector2(458, 249)
 
 [node name="Lerm" parent="." unique_id=619675925 node_paths=PackedStringArray("target") instance=ExtResource("1_b6p4i")]
-process_mode = 4
 position = Vector2(596, 701)
 target = NodePath("../target")
 burrow_thrust = 10000.0
@@ -450,8 +449,7 @@ process_mode = 4
 position = Vector2(1144, 652)
 
 [node name="Narm" parent="." unique_id=907366097 instance=ExtResource("6_8luil")]
-process_mode = 4
-position = Vector2(1321, 119)
+position = Vector2(582, 434)
 
 [connection signal="area_entered" from="Walls/brokenWall/Area2D" to="Walls/brokenWall" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Walls/brokenWall/Area2D" to="Walls/brokenWall" method="_on_area_2d_body_entered"]

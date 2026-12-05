@@ -73,6 +73,7 @@ enabled = true
 [node name="Head" type="RigidBody2D" parent="Body" unique_id=804614476]
 position = Vector2(-1, 1)
 collision_layer = 8
+collision_mask = 4
 contact_monitor = true
 max_contacts_reported = 1
 
@@ -84,11 +85,11 @@ texture = SubResource("PlaceholderTexture2D_0lpvw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Head" unique_id=2029979299]
 shape = SubResource("CircleShape2D_0up3c")
-disabled = true
 
 [node name="BodyMid" type="RigidBody2D" parent="Body" unique_id=754316500]
 position = Vector2(41, 0)
 collision_layer = 8
+collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
@@ -100,11 +101,11 @@ texture = SubResource("PlaceholderTexture2D_vtral")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid" unique_id=356407508]
 shape = SubResource("CircleShape2D_0up3c")
-disabled = true
 
 [node name="BodyMid2" type="RigidBody2D" parent="Body" unique_id=1926467060]
 position = Vector2(20, 0)
 collision_layer = 8
+collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
@@ -116,11 +117,11 @@ texture = SubResource("PlaceholderTexture2D_vtral")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid2" unique_id=1874365285]
 shape = SubResource("CircleShape2D_0up3c")
-disabled = true
 
 [node name="BodyMid3" type="RigidBody2D" parent="Body" unique_id=419592024]
 position = Vector2(62, 0)
 collision_layer = 8
+collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
@@ -132,11 +133,11 @@ texture = SubResource("PlaceholderTexture2D_vtral")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid3" unique_id=1394107378]
 shape = SubResource("CircleShape2D_0up3c")
-disabled = true
 
 [node name="BodyMid4" type="RigidBody2D" parent="Body" unique_id=1427156941]
 position = Vector2(82, 0)
 collision_layer = 8
+collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
@@ -148,11 +149,11 @@ texture = SubResource("PlaceholderTexture2D_vtral")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid4" unique_id=898349745]
 shape = SubResource("CircleShape2D_0up3c")
-disabled = true
 
 [node name="BodyMid5" type="RigidBody2D" parent="Body" unique_id=1805244950]
 position = Vector2(102, 0)
 collision_layer = 8
+collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
@@ -164,11 +165,11 @@ texture = SubResource("PlaceholderTexture2D_vtral")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid5" unique_id=805234821]
 shape = SubResource("CircleShape2D_0up3c")
-disabled = true
 
 [node name="BodyB" type="RigidBody2D" parent="Body" unique_id=2123177793]
 position = Vector2(122, 0)
 collision_layer = 8
+collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
@@ -179,7 +180,6 @@ texture = SubResource("PlaceholderTexture2D_vtral")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyB" unique_id=1938729921]
 shape = SubResource("CircleShape2D_0up3c")
-disabled = true
 
 [connection signal="body_entered" from="Body/Head" to="." method="_on_body_entered"]
 [connection signal="body_entered" from="Body/BodyMid" to="." method="_on_body_entered"]

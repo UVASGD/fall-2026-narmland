@@ -102,7 +102,5 @@ func launch_head() -> void:
 
 
 func _on_body_entered(body: Node) -> void:
-	print(body)
-	if body is Narm:
-		var narm : Narm = body as Narm
-		narm.narmDie();
+	if body.get_collision_layer_value(3):
+		Global.narmDead = true;

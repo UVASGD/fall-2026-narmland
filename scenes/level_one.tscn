@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bjlgyy8dlqq3j" path="res://scenes/saw.tscn" id="2_5rfim"]
 [ext_resource type="PackedScene" uid="uid://b1uxtft61ddjk" path="res://scenes/friends/light creature/light_friend.tscn" id="2_bhu28"]
 [ext_resource type="PackedScene" uid="uid://fxoic5u7ywpn" path="res://scenes/hinge.tscn" id="2_r4wdr"]
+[ext_resource type="Texture2D" uid="uid://djire061ekvxn" path="res://assets/narmland_background1.png" id="2_y8ti4"]
+[ext_resource type="Script" uid="uid://v133w4wdgsfh" path="res://scenes/background.gd" id="3_astit"]
 [ext_resource type="TileSet" uid="uid://csrnfdpwy2q1a" path="res://assets/new_tile_set.tres" id="4_5rfim"]
 [ext_resource type="PackedScene" uid="uid://k11rt806ythl" path="res://scenes/potato.tscn" id="6_4p75b"]
 [ext_resource type="Script" uid="uid://skuxkppljb3y" path="res://scenes/potato_respawn_area.gd" id="7_4p75b"]
@@ -13,6 +15,12 @@ size = Vector2(762, 20)
 
 [node name="LevelOne" type="Node2D" unique_id=1595829608]
 script = ExtResource("1_t18mc")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1273255826]
+position = Vector2(4684, -3517.0002)
+scale = Vector2(-4.953488, 6.1114244)
+texture = ExtResource("2_y8ti4")
+script = ExtResource("3_astit")
 
 [node name="BaseLayer2" type="TileMapLayer" parent="." unique_id=354787493]
 rotation = 0.0002377177
@@ -470,7 +478,7 @@ position = Vector2(5691, -12921)
 position = Vector2(4240, -13345.998)
 
 [node name="saw" parent="Saws" unique_id=760196156 instance=ExtResource("2_5rfim")]
-position = Vector2(1682.0001, -482)
+position = Vector2(1682, -384)
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

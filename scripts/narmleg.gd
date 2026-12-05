@@ -83,9 +83,3 @@ func attach_to(hinge: Area2D) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	mouseEntered = false
-
-
-func _on_enemy_detection_body_entered(body: Node2D) -> void:
-	print("body entered by ", body)
-	if (body.name.begins_with("saw")):
-		Global.narmDead = true

@@ -4,6 +4,8 @@ extends Node2D
 @onready var foot1 : RigidBody2D = $legsegment6
 @onready var foot2: RigidBody2D = $legsegment8
 @onready var camera: Camera2D = $narmbody/Camera
+@onready var narm_body: RigidBody2D = $narmbody
+
 
 signal narm_leg_grabbed(narm_leg: NarmLeg)
 signal narm_leg_released(narm_leg: NarmLeg)
@@ -29,7 +31,6 @@ func _ready() -> void:
 	for child in get_children():
 		if child is RigidBody2D:
 			rigidbody_children.append(child)
-	print(rigidbody_children)
 	num_leg_one_side = (len(rigidbody_children) - 1)/2
 
 

@@ -7,5 +7,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var time = Time.get_ticks_msec()
-	global_position = global_position * sin(time)
+	for player in get_tree().get_nodes_in_group("narm"):
+			if is_instance_valid(player):
+				

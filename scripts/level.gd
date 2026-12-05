@@ -11,13 +11,14 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("revive"):
 		for child in get_tree().get_nodes_in_group("narm"):
 			child.queue_free()
+		Global.narmDead = false
 		narm_revive()
 	
 
 func narm_revive() -> void:
 	print("revive")
-	Global.narmDead = false
 	var narmInstance = narmScene.instantiate()
 	#var narmInstance2 = narm2Scene.instantiate()
+	narmInstance.z_index = 10
 	add_child(narmInstance)
 	#add_child(narmInstance2)

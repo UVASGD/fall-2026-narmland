@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bbu6duors6wx3"]
+
+[ext_resource type="Texture2D" uid="uid://dwxf7n8yu4jmu" path="res://assets/smoking_frog.png" id="1_nss2t"]
+
+[node name="SmokingFrog" type="Node2D" unique_id=1025243885]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=197341162]
+texture = ExtResource("1_nss2t")

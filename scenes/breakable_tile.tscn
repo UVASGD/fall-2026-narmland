@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dlpoiakys3onx"]
 
-[ext_resource type="Texture2D" uid="uid://os5wwr66i8b4" path="res://assets/breakabletile.png" id="1_2qbxc"]
 [ext_resource type="Script" uid="uid://b0u1t3c15rdfr" path="res://scripts/breakable_tile.gd" id="1_3tu1s"]
+[ext_resource type="Texture2D" uid="uid://dox37imwhdp03" path="res://assets/breakable_wall.png" id="2_3tu1s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vf6fq"]
 size = Vector2(132, 132)
@@ -14,7 +14,7 @@ texture_filter = 1
 script = ExtResource("1_3tu1s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2068949732]
-texture = ExtResource("1_2qbxc")
+texture = ExtResource("2_3tu1s")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1367929911]
 collision_layer = 0

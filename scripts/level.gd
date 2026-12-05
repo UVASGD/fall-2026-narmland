@@ -9,11 +9,9 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("revive"):
-		for child in get_children():
-			print("")
-			if child.name.begins_with("Narm"):
-				child.queue_free()
-				narm_revive()
+		for child in get_tree().get_nodes_in_group("narm"):
+			child.queue_free()
+		narm_revive()
 	
 
 func narm_revive() -> void:

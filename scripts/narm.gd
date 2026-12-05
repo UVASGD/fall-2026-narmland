@@ -13,16 +13,18 @@ signal narm_leg_released(narm_leg: NarmLeg)
 var rigidbody_children : Array[RigidBody2D] = []
 var num_leg_one_side = 3
 func _draw() -> void:
-	for i in range(len(rigidbody_children) - 2):
-		var child1 = rigidbody_children[i]
-		var child2
+	if !Global.narmDead:
+		for i in range(len(rigidbody_children) - 2):
+			var child1 = rigidbody_children[i]
+			var child2
 
-		if i >= len(rigidbody_children) - 1:
-			child2 = child1
-		else:
-			child2 = rigidbody_children[i+1]
-		draw_line(child1.position, child2.position, Color.YELLOW, 20.0)
-
+			if i >= len(rigidbody_children) - 1:
+				child2 = child1
+			else:
+				child2 = rigidbody_children[i+1]
+			draw_line(child1.position, child2.position, Color.YELLOW, 20.0)
+	else:
+		return
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,7 +34,7 @@ func _ready() -> void:
 		if child is RigidBody2D:
 			rigidbody_children.append(child)
 	num_leg_one_side = (len(rigidbody_children) - 1)/2
-
+	add_to_group("narm")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -41,8 +43,7 @@ func _process(delta: float) -> void:
 		Global.narmDead = true
 	if Global.narmDead:
 		narmDie()
-	if !Global.narmDead:
-		queue_redraw()
+	queue_redraw()
 
 func narmDie() -> void:
 	for child in get_children():

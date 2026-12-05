@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c37q4ff7wc7ij" path="res://assets/narmhead.png" id="3_wblsn"]
 [ext_resource type="PackedScene" uid="uid://bc4o1ir672qrc" path="res://scenes/face.tscn" id="4_ngeu0"]
 [ext_resource type="PackedScene" uid="uid://dtilxjnkmr5u1" path="res://scenes/camera.tscn" id="5_q10xn"]
+[ext_resource type="Script" uid="uid://skhvnfgp383i" path="res://scenes/camera_2.gd" id="6_y1jjr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sf2mx"]
 
@@ -221,6 +222,11 @@ shape = SubResource("RectangleShape2D_60jfq")
 [node name="Camera" parent="narmbody" unique_id=1531583156 instance=ExtResource("5_q10xn")]
 position = Vector2(0, 14.285715)
 scale = Vector2(0.6944444, 0.71428573)
+script = ExtResource("6_y1jjr")
+max_pan = Vector2(150, 100)
+dead_zone = 0.1
+follow_speed = 6.0
+pan_speed = 3.0
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="narmbody" unique_id=1340143793]
 position = Vector2(0, 14.285715)

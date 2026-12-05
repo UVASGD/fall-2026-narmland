@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bw3pomlwsqeka" path="res://assets/narmland_tile_set.png" id="2_btyyc"]
 [ext_resource type="Texture2D" uid="uid://bhw35ijppf3vu" path="res://assets/narmland_final_tile_set.png" id="3_6n06g"]
 [ext_resource type="Texture2D" uid="uid://b75drk2vhpei8" path="res://assets/narmland_cosmetics_tile_set.png" id="3_btyyc"]
+[ext_resource type="Texture2D" uid="uid://cmmiivbonofdo" path="res://assets/rock_corner.png" id="5_7x14k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5rfim"]
 texture = ExtResource("1_hqaa3")
@@ -138,6 +139,11 @@ texture_region_size = Vector2i(128, 180)
 0:2/0 = 0
 1:2/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l0r53"]
+texture = ExtResource("5_7x14k")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+
 [resource]
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
@@ -145,3 +151,4 @@ sources/0 = SubResource("TileSetAtlasSource_5rfim")
 sources/1 = SubResource("TileSetAtlasSource_6n06g")
 sources/3 = SubResource("TileSetAtlasSource_7x14k")
 sources/2 = SubResource("TileSetAtlasSource_lr7nw")
+sources/4 = SubResource("TileSetAtlasSource_l0r53")

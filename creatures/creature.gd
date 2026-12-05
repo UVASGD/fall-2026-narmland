@@ -13,6 +13,8 @@ class_name Creature
 @export var enabled : bool = false
 @export var debug_force_scale: float = 0.05
 
+const LIMIT_STIFFNESS_MULTIPLIER = 10
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -72,16 +74,26 @@ func settle_bodyparts() -> void:
 		var direction := offset / distance
 		var relative_velocity := b2.linear_velocity - b1.linear_velocity
 
-		# Distance spring
+		# Linear spring
 		var rest_length := j.rest.length()
 		var stretch := distance - rest_length
 		var radial_speed := relative_velocity.dot(direction)
 
+		# Calculate displacement beyond the allowed limit
+		var limited_stretch := clampf(
+			stretch,
+			-j.max_linear_displacement,
+			j.max_linear_displacement
+		)
+		var excess_stretch := stretch - limited_stretch
+
 		var radial_force := direction * (
 			-stretch * j.stiffness
 			-radial_speed * j.damping
+			-excess_stretch * j.stiffness * LIMIT_STIFFNESS_MULTIPLIER
 		)
-
+		
+		radial_force.limit_length(j.stiffness * 10)
 		b2.apply_central_force(radial_force)
 		b1.apply_central_force(-radial_force)
 
@@ -93,18 +105,41 @@ func settle_bodyparts() -> void:
 		var tangent := Vector2(-direction.y, direction.x)
 		var tangential_speed := relative_velocity.dot(tangent)
 
+		# Calculate angular displacement beyond the allowed limit
+		var limited_angle := clampf(
+			angle_error,
+			-j.max_angular_displacement,
+			j.max_angular_displacement
+		)
+		var excess_angle := angle_error - limited_angle
+
 		var angular_force := tangent * (
 			angle_error * j.angular_stiffness
 			-tangential_speed * j.angular_damping
+			+ excess_angle * j.angular_stiffness * LIMIT_STIFFNESS_MULTIPLIER
 		)
 
+		angular_force.limit_length(10 * j.angular_stiffness)
 		b2.apply_central_force(angular_force)
 		b1.apply_central_force(-angular_force)
 
+func anchor_bodypart(bp : RigidBody2D):
+	bp.freeze = true;
+	
+func unanchor_bodypart(bp : RigidBody2D):
+	bp.freeze = false;
 
+func get_joint_from_bp(bp1: RigidBody2D, bp2 : RigidBody2D) -> JointData:
+	for j in joint_data:
+		if bodies[j.body_index_1] == bp1 and bodies[j.body_index_2] == bp2 or bodies[j.body_index_2] == bp1 and bodies[j.body_index_1] == bp2:
+			return j;
+	return null;
+func get_joint_from_bpi(bp1: int, bp2 : int) -> JointData:
+	for j in joint_data:
+		if j.body_index_1 == bp1 and j.body_index_2 == bp2 or j.body_index_2 == bp1 and j.body_index_1 == bp2:
+			return j;
+	return null;
 #debugger draw for joint data
-
-
 func _draw() -> void:
 	if !enabled:
 		return
@@ -162,3 +197,21 @@ func _draw() -> void:
 		# Green: angular force
 		draw_line(start, angular_end, Color.GREEN, 2.0)
 		draw_circle(angular_end, 3.0, Color.GREEN)
+
+func get_bp_in_direction(bps: Array[RigidBody2D], direction: Vector2) -> Node2D:
+	if direction.is_zero_approx():
+		return null
+
+	var normalized_direction := direction.normalized()
+
+	var furthest_node: Node2D = null
+	var furthest_distance: float = -INF
+
+	for bp in bps:
+
+		var distance := bp.global_position.dot(normalized_direction)
+
+		if distance > furthest_distance:
+			furthest_distance = distance
+			furthest_node = bp
+	return furthest_node

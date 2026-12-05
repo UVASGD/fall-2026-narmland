@@ -25,6 +25,7 @@ func _ready() -> void:
 	head = bodies[head_index]
 	recovery_timer = recover_time
 	var currentState: LermState = LermState.BURROW
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -47,7 +48,8 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
 func switch_state(newState : LermState):
-	print("Switched Lerm State to " + str (newState))
+	if debug_force_scale:
+		print("Switched Lerm State to " + str (newState))
 	currentState = newState
 func apply_burrow_buoyancy() -> void:
 	var gravity: float = ProjectSettings.get_setting(
@@ -97,3 +99,8 @@ func launch_head() -> void:
 		direction * head.mass * launch_speed_boost +
 		Vector2.UP * head.mass * 10
 	)
+
+
+func _on_body_entered(body: Node) -> void:
+	if body.get_collision_layer_value(3):
+		Global.narmDead = true;

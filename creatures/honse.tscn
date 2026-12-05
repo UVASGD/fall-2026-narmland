@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://nx4mqginxxcj"]
+
+[ext_resource type="Script" uid="uid://bjtcgx6lbfnqe" path="res://creatures/honse.gd" id="1_c534g"]
+[ext_resource type="Script" uid="uid://bds4v0tlnpxnj" path="res://creatures/joint_data.gd" id="2_t8qma"]
+[ext_resource type="Texture2D" uid="uid://3hbd5h5m2nwd" path="res://assets/icon.svg" id="3_iwkp3"]
+
+[sub_resource type="Resource" id="Resource_qoxv0"]
+script = ExtResource("2_t8qma")
+body_index_2 = 1
+rest = Vector2(20, 20)
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_uwoas"]
+script = ExtResource("2_t8qma")
+body_index_1 = 1
+body_index_2 = 2
+rest = Vector2(20, 0)
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_to6x1"]
+script = ExtResource("2_t8qma")
+body_index_1 = 2
+body_index_2 = 3
+rest = Vector2(20, 0)
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_t8qma"]
+script = ExtResource("2_t8qma")
+body_index_1 = 1
+body_index_2 = 4
+rest = Vector2(-10, 20)
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_wc38s"]
+script = ExtResource("2_t8qma")
+body_index_1 = 4
+body_index_2 = 5
+rest = Vector2(10, 20)
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_iwkp3"]
+script = ExtResource("2_t8qma")
+body_index_1 = 3
+body_index_2 = 6
+rest = Vector2(10, 20)
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_4wwms"]
+script = ExtResource("2_t8qma")
+body_index_1 = 6
+body_index_2 = 7
+rest = Vector2(-10, 20)
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vkn7"]
+atlas = ExtResource("3_iwkp3")
+region = Rect2(62, 68, 1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rhd8l"]
+
+[node name="Honse" type="Node2D" unique_id=123857550 node_paths=PackedStringArray("BodyF", "BodyB", "Legs", "bodies")]
+script = ExtResource("1_c534g")
+BodyF = NodePath("Body/Body")
+BodyB = NodePath("Body/Body3")
+Legs = [NodePath("Body/LegF"), NodePath("Body/LegB")]
+bodies = [NodePath("Body/Head"), NodePath("Body/Body"), NodePath("Body/Body2"), NodePath("Body/Body3"), NodePath("Body/LegF"), NodePath("Body/LegF2"), NodePath("Body/LegB"), NodePath("Body/LegB2")]
+joint_data = Array[ExtResource("2_t8qma")]([SubResource("Resource_qoxv0"), SubResource("Resource_uwoas"), SubResource("Resource_to6x1"), SubResource("Resource_t8qma"), SubResource("Resource_wc38s"), SubResource("Resource_iwkp3"), SubResource("Resource_4wwms")])
+enabled = true
+
+[node name="Body" type="Node2D" parent="." unique_id=2111061633]
+
+[node name="Head" type="RigidBody2D" parent="Body" unique_id=281037806]
+position = Vector2(-16, -23)
+collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="Body" type="Sprite2D" parent="Body/Head" unique_id=498126738]
+modulate = Color(0, 1, 1, 1)
+rotation = -0.033189286
+scale = Vector2(15.006099, 15.006099)
+texture = SubResource("AtlasTexture_1vkn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Head" unique_id=354048997]
+shape = SubResource("CircleShape2D_rhd8l")
+
+[node name="Body" type="RigidBody2D" parent="Body" unique_id=632993892]
+collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="Body" type="Sprite2D" parent="Body/Body" unique_id=325822134]
+modulate = Color(0, 0, 0, 1)
+rotation = -0.033189286
+scale = Vector2(15.006099, 15.006099)
+texture = SubResource("AtlasTexture_1vkn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Body" unique_id=1730418503]
+shape = SubResource("CircleShape2D_rhd8l")
+
+[node name="Body2" type="RigidBody2D" parent="Body" unique_id=1214715604]
+position = Vector2(27, 1)
+collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="Body" type="Sprite2D" parent="Body/Body2" unique_id=1842186282]
+modulate = Color(0, 0, 0, 1)
+rotation = -0.033189286
+scale = Vector2(15.006099, 15.006099)
+texture = SubResource("AtlasTexture_1vkn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Body2" unique_id=956938270]
+shape = SubResource("CircleShape2D_rhd8l")
+
+[node name="Body3" type="RigidBody2D" parent="Body" unique_id=1050726649]
+position = Vector2(53, 0)
+collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="Body" type="Sprite2D" parent="Body/Body3" unique_id=712041077]
+modulate = Color(0, 0, 0, 1)
+rotation = -0.033189286
+scale = Vector2(15.006099, 15.006099)
+texture = SubResource("AtlasTexture_1vkn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Body3" unique_id=581943275]
+shape = SubResource("CircleShape2D_rhd8l")
+
+[node name="LegF" type="RigidBody2D" parent="Body" unique_id=176119283]
+position = Vector2(-17, 20)
+collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="LegF" type="Sprite2D" parent="Body/LegF" unique_id=1356787096]
+modulate = Color(1, 0, 0.47843137, 1)
+rotation = -0.033189286
+scale = Vector2(15.006099, 15.006099)
+texture = SubResource("AtlasTexture_1vkn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/LegF" unique_id=1037257744]
+shape = SubResource("CircleShape2D_rhd8l")
+
+[node name="LegF2" type="RigidBody2D" parent="Body" unique_id=1690632296]
+position = Vector2(-2, 41)
+collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="LegF" type="Sprite2D" parent="Body/LegF2" unique_id=1869007785]
+modulate = Color(1, 0, 0, 1)
+rotation = -0.033189286
+scale = Vector2(15.006099, 15.006099)
+texture = SubResource("AtlasTexture_1vkn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/LegF2" unique_id=437702770]
+shape = SubResource("CircleShape2D_rhd8l")
+
+[node name="LegB" type="RigidBody2D" parent="Body" unique_id=1939648336]
+position = Vector2(66, 19)
+collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="LegB" type="Sprite2D" parent="Body/LegB" unique_id=2133333989]
+modulate = Color(1, 0, 0.47843137, 1)
+rotation = -0.03318928
+scale = Vector2(15.006099, 15.006099)
+texture = SubResource("AtlasTexture_1vkn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/LegB" unique_id=870248933]
+shape = SubResource("CircleShape2D_rhd8l")
+
+[node name="LegB2" type="RigidBody2D" parent="Body" unique_id=1133372370]
+position = Vector2(55, 41)
+collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="LegB" type="Sprite2D" parent="Body/LegB2" unique_id=463878155]
+modulate = Color(1, 0, 0, 1)
+rotation = -0.03318928
+scale = Vector2(15.006099, 15.006099)
+texture = SubResource("AtlasTexture_1vkn7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/LegB2" unique_id=312425339]
+shape = SubResource("CircleShape2D_rhd8l")

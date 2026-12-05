@@ -1,8 +1,8 @@
 extends Creature
 class_name Goober
 @export_category("Setup")
-@export var BodyIndex: int;
-@export var LegsIndex: Array[int];
+@export var Body: RigidBody2D;
+@export var Legs: Array[RigidBody2D];
 
 @export_category("Behavior")
 @export var minStrideLength: float;
@@ -24,35 +24,39 @@ func _process(_delta) -> void:
 	pass # Replace with function body.
 
 
-func _stride(right : bool):
-	
-	var legL : RigidBody2D
-	var legR : RigidBody2D
-	var legLi : int
-	var legRi : int
-	if(bodies[LegsIndex[0]].global_position.x < bodies[LegsIndex[1]].global_position.x):
-		legLi = LegsIndex[0];
-		legRi = LegsIndex[1];
-	else:
-		legLi = LegsIndex[1];
-		legRi = LegsIndex[0];
-	legL = bodies[legLi];
-	legR = bodies[legRi];
-	
-	#legs too close. do not attempt to stride
-	if(sign(legR.global_position.x - legL.global_position.x) * legR.global_position.x - legL.global_position.x < minStrideLength):
+func _stride(right: bool) -> void:
+	var stride_direction := Vector2.RIGHT if right else Vector2.LEFT
+
+	var back_leg := get_bp_in_direction(Legs, -stride_direction) as RigidBody2D
+	var front_leg := get_bp_in_direction(Legs, stride_direction) as RigidBody2D
+
+	if back_leg == null or front_leg == null:
 		return
+
+	unanchor_bodypart(back_leg)
+	unanchor_bodypart(front_leg)
+	# Check whether the legs are far enough apart along the stride direction
+	if (front_leg.global_position - back_leg.global_position).dot(stride_direction) < minStrideLength:
+		return
+
 	print("stride")
-	unanchor_bodypart(legR)
-	unanchor_bodypart(legL)
-	var jointL = get_joint_from_bpi(legLi, BodyIndex);
-	var jointR = get_joint_from_bpi(legRi, BodyIndex);
-	if(right):
-		anchor_bodypart(legR)
-	else:
-		anchor_bodypart(legL)
-	jointL.rest = Vector2(10, 10);
-	jointR.rest = Vector2(-10, 10);
+
+	var back_joint = get_joint_from_bp(back_leg, Body)
+	var front_joint = get_joint_from_bp(front_leg, Body)
+
+	if back_joint == null or front_joint == null:
+		return
+
+	# Release both legs, then anchor the front leg
+
+	anchor_bodypart(front_leg)
+
+	# Swap the legs' resting positions in the direction of movement
+	var forward_rest := LEG_R_REST if right else LEG_L_REST
+	var backward_rest := LEG_L_REST if right else LEG_R_REST
+
+	back_joint.rest = forward_rest
+	front_joint.rest = backward_rest
 	
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)

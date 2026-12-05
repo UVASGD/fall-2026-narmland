@@ -7,21 +7,23 @@
 [sub_resource type="Resource" id="Resource_px748"]
 script = ExtResource("2_1vkn7")
 body_index_2 = 1
-rest = Vector2(-10, 10)
-stiffness = 1222.0
+rest = Vector2(-10, 20)
+stiffness = 122.0
 damping = 12.0
-angular_stiffness = 1222.0
+angular_stiffness = 122.0
 angular_damping = 12.0
+max_angular_displacement = 0.08726646259971647
 metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
 
 [sub_resource type="Resource" id="Resource_hs21c"]
 script = ExtResource("2_1vkn7")
 body_index_2 = 2
-rest = Vector2(10, 10)
-stiffness = 1222.0
+rest = Vector2(20, 10)
+stiffness = 122.0
 damping = 12.0
-angular_stiffness = 1222.0
+angular_stiffness = 122.0
 angular_damping = 12.0
+max_angular_displacement = 0.08726646259971647
 metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1vkn7"]
@@ -30,11 +32,11 @@ region = Rect2(62, 68, 1, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rhd8l"]
 
-[node name="Goober" type="Node2D" unique_id=123857550 node_paths=PackedStringArray("bodies")]
-position = Vector2(-2, 0)
+[node name="Goober" type="Node2D" unique_id=123857550 node_paths=PackedStringArray("Body", "Legs", "bodies")]
 script = ExtResource("1_px748")
-LegsIndex = Array[int]([1, 2])
-minStrideLength = 10.0
+Body = NodePath("Body/Body")
+Legs = [NodePath("Body/LegF"), NodePath("Body/LegB")]
+minStrideLength = 20.0
 bodies = [NodePath("Body/Body"), NodePath("Body/LegF"), NodePath("Body/LegB")]
 joint_data = Array[ExtResource("2_1vkn7")]([SubResource("Resource_px748"), SubResource("Resource_hs21c")])
 enabled = true
@@ -43,6 +45,8 @@ enabled = true
 
 [node name="Body" type="RigidBody2D" parent="Body" unique_id=632993892]
 collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
 
 [node name="Body" type="Sprite2D" parent="Body/Body" unique_id=325822134]
 modulate = Color(0, 0, 0, 1)
@@ -56,6 +60,8 @@ shape = SubResource("CircleShape2D_rhd8l")
 [node name="LegF" type="RigidBody2D" parent="Body" unique_id=176119283]
 position = Vector2(-10, 18)
 collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
 
 [node name="LegF" type="Sprite2D" parent="Body/LegF" unique_id=1356787096]
 modulate = Color(1, 0, 0, 1)
@@ -69,6 +75,8 @@ shape = SubResource("CircleShape2D_rhd8l")
 [node name="LegB" type="RigidBody2D" parent="Body" unique_id=1939648336]
 position = Vector2(19, 17)
 collision_layer = 8
+contact_monitor = true
+max_contacts_reported = 1
 
 [node name="LegB" type="Sprite2D" parent="Body/LegB" unique_id=2133333989]
 modulate = Color(1, 0, 0, 1)

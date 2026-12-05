@@ -25,7 +25,7 @@ func _draw() -> void:
 			var child1 = rigidbody_children[i]
 			var line_len = Vector2(50, 50)
 			var time = Time.get_ticks_msec() 
-			var line_dir = Vector2(cos(time), sin(time))
+			var line_dir = Vector2(cos(time)/10000, sin(time)/10000)
 			var line = line_len * line_dir
 			draw_line(child1.position + line, child1.position - line, Color.YELLOW, 20.0)
 
@@ -47,8 +47,8 @@ func _process(delta: float) -> void:
 		Global.narmDead = true
 	if Global.narmDead:
 		narmDie()
-	#if !Global.narmDead:
 	queue_redraw()
+	
 
 func narmDie() -> void:
 	for child in get_children():

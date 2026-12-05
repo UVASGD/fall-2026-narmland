@@ -10,7 +10,7 @@ enum Side { LEFT, RIGHT }
 @export var kick_impulse : float = 2000     # one-time burst on press (mass * speed)
 @export var spring_strength : float = 40.0   # higher = snappier, springier
 @export var damping : float = 1           # lower = more bounce, higher = smoother
-@export var hold_force : float = 10000.0      # hard cap on the sustained pull
+@export var hold_force : float = 100000     # hard cap on the sustained pull
 @export var kick_cooldown : float = 200.0   # seconds before the kick can fire again
 @export var other_leg : RigidBody2D          
 
@@ -46,7 +46,7 @@ func _input(event: InputEvent) -> void:
 		face.change_face("curious")
 		if event.pressed:
 			if other_leg:
-				#make the other leg really heavy
+				#make the  other leg really heavy
 				other_leg.set_meta("base_mass", other_leg.mass)
 				other_leg.mass = other_leg.mass * 10.0
 			held = true

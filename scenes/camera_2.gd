@@ -12,6 +12,8 @@ extends Camera2D
 
 var narm_leg_grabbed: bool = false
 var narm_visible: bool = true
+var debug_mode: bool = false
+var debug_cam_speed: float
 
 
 func _ready() -> void:
@@ -23,13 +25,19 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	# Follow the narm. Hold still during a leg grab, unless it goes off screen
-	if not narm_leg_grabbed or not narm_visible:
-		global_position = global_position.lerp(narm.global_position, smooth_weight(follow_speed, delta))
+	if not debug_mode:
+		if not narm_leg_grabbed or not narm_visible:
+			global_position = global_position.lerp(narm.global_position, smooth_weight(follow_speed, delta))
 
-	# Always lean toward the cursor
-	var target_offset: Vector2 = get_pan_amount() * max_pan
-	offset = offset.lerp(target_offset, smooth_weight(pan_speed, delta))
-
+		# Always lean toward the cursor
+		var target_offset: Vector2 = get_pan_amount() * max_pan
+		offset = offset.lerp(target_offset, smooth_weight(pan_speed, delta))
+		if Input.is_action_just_pressed("debug"):
+			debug_mode = true
+	else:
+		debug_cam()
+		if Input.is_action_just_pressed("debug"):
+			debug_mode = false
 
 # Smoothing that behaves consistently across frame rates
 func smooth_weight(speed: float, delta: float) -> float:
@@ -48,6 +56,19 @@ func get_pan_amount() -> Vector2:
 
 	# Ramp up gradually from the edge of the dead zone
 	return from_center.normalized() * inverse_lerp(dead_zone, 1.0, distance)
+
+func debug_cam():
+	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	
+	position += direction * debug_cam_speed
+	
+	if Input.is_action_just_pressed("debug_zoom_in"):
+		zoom = Vector2(0.3, 0.3)
+		debug_cam_speed = 10
+	if Input.is_action_just_pressed("debug_zoom_out"):
+		zoom = Vector2(0.9, 0.9)
+		debug_cam_speed = 5
+
 
 
 func on_narm_grab(_narm_leg: NarmLeg):

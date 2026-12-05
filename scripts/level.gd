@@ -22,8 +22,3 @@ func narm_revive() -> void:
 	#var narmInstance2 = narm2Scene.instantiate()
 	add_child(narmInstance)
 	#add_child(narmInstance2)
-
-
-func _on_saw_body_entered(body: Node2D) -> void:
-	Global.narmDead = true
-	print("helpf")

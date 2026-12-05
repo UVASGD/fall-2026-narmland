@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dlpoiakys3onx"]
+
+[ext_resource type="Texture2D" uid="uid://os5wwr66i8b4" path="res://assets/breakabletile.png" id="1_2qbxc"]
+[ext_resource type="Script" uid="uid://b0u1t3c15rdfr" path="res://scripts/breakable_tile.gd" id="1_3tu1s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vf6fq"]
+size = Vector2(132, 132)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3tu1s"]
+size = Vector2(128, 128)
+
+[node name="Breakable Tile" type="StaticBody2D" unique_id=1005879298]
+texture_filter = 1
+script = ExtResource("1_3tu1s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2068949732]
+texture = ExtResource("1_2qbxc")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1367929911]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1087176976]
+visible = false
+shape = SubResource("RectangleShape2D_vf6fq")
+debug_color = Color(0.88056034, 0.26421085, 0.54334974, 0.41960785)
+
+[node name="WorldCollisionShape" type="CollisionShape2D" parent="." unique_id=442741608]
+visible = false
+shape = SubResource("RectangleShape2D_3tu1s")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -6,18 +6,20 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_nvsh3"]
 radius = 11.8673
 
-[node name="saw" type="Area2D"]
+[node name="saw" type="Area2D" unique_id=1517439770]
 z_index = 2
 scale = Vector2(12.2185, 3.25001)
 collision_mask = 4
 script = ExtResource("1_rn7n5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1251980038]
 position = Vector2(-4.76837e-07, 0)
 scale = Vector2(0.578515, 1.91348)
 shape = SubResource("CircleShape2D_nvsh3")
 
-[node name="ColorRect" type="Sprite2D" parent="."]
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=2020261407]
 position = Vector2(-0.572902, -2.15384)
 scale = Vector2(0.0939981, -0.341538)
 texture = ExtResource("1_kdat4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

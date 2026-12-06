@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ck8gybj571tr7" path="res://creatures/lerm.gd" id="1_ikl2j"]
 [ext_resource type="Script" uid="uid://bds4v0tlnpxnj" path="res://creatures/joint_data.gd" id="2_gvxt2"]
+[ext_resource type="Texture2D" uid="uid://bwpumlekthc0c" path="res://creatures/Sprites/LermHead.png" id="3_1dqex"]
+[ext_resource type="Texture2D" uid="uid://ckwo4b32y4nc6" path="res://creatures/Sprites/LermBody.png" id="4_gvxt2"]
+[ext_resource type="Texture2D" uid="uid://cny504o3wwlxh" path="res://creatures/Sprites/LermTail.png" id="5_8y278"]
 
 [sub_resource type="Resource" id="Resource_gvxt2"]
 script = ExtResource("2_gvxt2")
@@ -56,11 +59,19 @@ stiffness = 100.0
 angular_stiffness = 12.0
 metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_0lpvw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_acfhi"]
+atlas = ExtResource("3_1dqex")
+region = Rect2(0, 0, 128, 95)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0up3c"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_vtral"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvxt2"]
+atlas = ExtResource("4_gvxt2")
+region = Rect2(0, 0, 170, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0v51"]
+atlas = ExtResource("5_8y278")
+region = Rect2(0, 0, 170, 70)
 
 [node name="Lerm" type="Node2D" unique_id=619675925 node_paths=PackedStringArray("bodies")]
 script = ExtResource("1_ikl2j")
@@ -78,107 +89,106 @@ contact_monitor = true
 max_contacts_reported = 1
 
 [node name="Body" type="Sprite2D" parent="Body/Head" unique_id=2032840689]
-modulate = Color(0, 0, 0, 1)
-rotation = -0.033189286
-scale = Vector2(15.006099, 15.006099)
-texture = SubResource("PlaceholderTexture2D_0lpvw")
+z_index = -1
+texture = SubResource("AtlasTexture_acfhi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Head" unique_id=2029979299]
+scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0up3c")
 
-[node name="BodyMid" type="RigidBody2D" parent="Body" unique_id=754316500]
-position = Vector2(41, 0)
+[node name="BodyMid" type="RigidBody2D" parent="Body" unique_id=1926467060]
+position = Vector2(50, 0)
 collision_layer = 8
 collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
-[node name="BodyMid" type="Sprite2D" parent="Body/BodyMid" unique_id=1150896216]
-modulate = Color(0.4745098, 0.44705883, 0.4745098, 1)
-rotation = -0.033189286
-scale = Vector2(15.013642, 15.013642)
-texture = SubResource("PlaceholderTexture2D_vtral")
+[node name="BodyMid" type="Sprite2D" parent="Body/BodyMid" unique_id=1645384345]
+z_index = -2
+texture = SubResource("AtlasTexture_gvxt2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid" unique_id=356407508]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid" unique_id=1874365285]
+scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0up3c")
 
-[node name="BodyMid2" type="RigidBody2D" parent="Body" unique_id=1926467060]
-position = Vector2(20, 0)
+[node name="BodyMid2" type="RigidBody2D" parent="Body" unique_id=754316500]
+position = Vector2(100, 0)
 collision_layer = 8
 collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
-[node name="BodyMid" type="Sprite2D" parent="Body/BodyMid2" unique_id=1645384345]
-modulate = Color(0.4745098, 0.44705883, 0.4745098, 1)
-rotation = -0.033189286
-scale = Vector2(15.013642, 15.013642)
-texture = SubResource("PlaceholderTexture2D_vtral")
+[node name="BodyMid" type="Sprite2D" parent="Body/BodyMid2" unique_id=1150896216]
+z_index = -2
+rotation = 3.0700343
+texture = SubResource("AtlasTexture_gvxt2")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid2" unique_id=1874365285]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid2" unique_id=356407508]
+scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0up3c")
 
 [node name="BodyMid3" type="RigidBody2D" parent="Body" unique_id=419592024]
-position = Vector2(62, 0)
+position = Vector2(150, 0)
 collision_layer = 8
 collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
 [node name="BodyMid" type="Sprite2D" parent="Body/BodyMid3" unique_id=953578880]
-modulate = Color(0.4745098, 0.44705883, 0.4745098, 1)
-rotation = -0.033189286
-scale = Vector2(15.013642, 15.013642)
-texture = SubResource("PlaceholderTexture2D_vtral")
+z_index = -2
+rotation = -0.17802358
+texture = SubResource("AtlasTexture_gvxt2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid3" unique_id=1394107378]
+scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0up3c")
 
 [node name="BodyMid4" type="RigidBody2D" parent="Body" unique_id=1427156941]
-position = Vector2(82, 0)
+position = Vector2(200, 0)
 collision_layer = 8
 collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
 [node name="BodyMid" type="Sprite2D" parent="Body/BodyMid4" unique_id=213645239]
-modulate = Color(0.4745098, 0.44705883, 0.4745098, 1)
-rotation = -0.033189286
-scale = Vector2(15.013642, 15.013642)
-texture = SubResource("PlaceholderTexture2D_vtral")
+z_index = -2
+rotation = 3.0700343
+texture = SubResource("AtlasTexture_gvxt2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid4" unique_id=898349745]
+scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0up3c")
 
 [node name="BodyMid5" type="RigidBody2D" parent="Body" unique_id=1805244950]
-position = Vector2(102, 0)
+position = Vector2(250, 0)
 collision_layer = 8
 collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
 [node name="BodyMid" type="Sprite2D" parent="Body/BodyMid5" unique_id=1652627174]
-modulate = Color(0.4745098, 0.44705883, 0.4745098, 1)
-rotation = -0.033189286
-scale = Vector2(15.013642, 15.013642)
-texture = SubResource("PlaceholderTexture2D_vtral")
+z_index = -2
+rotation = -0.17802358
+texture = SubResource("AtlasTexture_gvxt2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid5" unique_id=805234821]
+scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0up3c")
 
 [node name="BodyB" type="RigidBody2D" parent="Body" unique_id=2123177793]
-position = Vector2(122, 0)
+position = Vector2(300, 0)
 collision_layer = 8
 collision_mask = 2
 contact_monitor = true
 max_contacts_reported = 1
 
 [node name="BodyB" type="Sprite2D" parent="Body/BodyB" unique_id=1567335493]
-rotation = -0.033189286
-scale = Vector2(15.013642, 15.013642)
-texture = SubResource("PlaceholderTexture2D_vtral")
+z_index = -3
+rotation = 6.211627
+texture = SubResource("AtlasTexture_d0v51")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyB" unique_id=1938729921]
+scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0up3c")
 
 [connection signal="body_entered" from="Body/Head" to="." method="_on_body_entered"]

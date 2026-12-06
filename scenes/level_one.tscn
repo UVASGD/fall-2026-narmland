@@ -11,12 +11,13 @@
 [ext_resource type="PackedScene" uid="uid://k11rt806ythl" path="res://scenes/potato.tscn" id="6_4p75b"]
 [ext_resource type="Script" uid="uid://skuxkppljb3y" path="res://scenes/potato_respawn_area.gd" id="7_4p75b"]
 [ext_resource type="Script" uid="uid://bc6ggam521tmi" path="res://potato_respawn_area_2.gd" id="7_s6ikc"]
+[ext_resource type="Script" uid="uid://coo58v8knairr" path="res://potato_respawn_area_3.gd" id="8_dv7nr"]
 [ext_resource type="PackedScene" uid="uid://dlpoiakys3onx" path="res://scenes/breakable_tile.tscn" id="8_y8ti4"]
 [ext_resource type="PackedScene" uid="uid://bbu6duors6wx3" path="res://creatures/smoking_frog.tscn" id="9_astit"]
 [ext_resource type="AudioStream" uid="uid://e0osuxf18ei5" path="res://assets/audio/Adobe-Express-NarmLevel1-1 (1).mp3" id="14_xrbqg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3g0d"]
-size = Vector2(1109, 20)
+size = Vector2(2847, 171.5)
 
 [node name="LevelOne" type="Node2D" unique_id=1595829608]
 script = ExtResource("1_t18mc")
@@ -44,26 +45,37 @@ texture = ExtResource("4_o5wbv")
 
 [node name="Potato Respawns" type="Node" parent="." unique_id=1921662244]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=404264781]
+[node name="Area2D" type="Area2D" parent="Potato Respawns" unique_id=404264781]
 position = Vector2(1319, -371)
 script = ExtResource("7_4p75b")
 potato_scene = ExtResource("6_4p75b")
 respawn_position_x = 1742
 respawn_position_y = -1102
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1816737707]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Potato Respawns/Area2D" unique_id=1816737707]
 position = Vector2(347, 104)
 shape = SubResource("RectangleShape2D_b3g0d")
 
-[node name="Area2D2" type="Area2D" parent="." unique_id=1831967657]
+[node name="Area2D2" type="Area2D" parent="Potato Respawns" unique_id=1831967657]
 position = Vector2(3061, -1473)
 script = ExtResource("7_s6ikc")
 potato_scene = ExtResource("6_4p75b")
 respawn_position_x = 4525
 respawn_position_y = -2605
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1418777167]
-position = Vector2(455.5, -697)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Potato Respawns/Area2D2" unique_id=1418777167]
+position = Vector2(455, -665.5)
+shape = SubResource("RectangleShape2D_b3g0d")
+
+[node name="Area2D3" type="Area2D" parent="Potato Respawns" unique_id=139520054]
+position = Vector2(3061, -1473)
+script = ExtResource("8_dv7nr")
+potato_scene = ExtResource("6_4p75b")
+respawn_position_x = 6084
+respawn_position_y = -6788
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Potato Respawns/Area2D3" unique_id=1759117716]
+position = Vector2(2674.5, -5062.75)
 shape = SubResource("RectangleShape2D_b3g0d")
 
 [node name="Layers" type="Node" parent="." unique_id=1272838315]
@@ -500,11 +512,19 @@ position = Vector2(5058, -3263)
 
 [node name="Hinges" type="Node" parent="." unique_id=186457769]
 
+[node name="hinge" parent="Hinges" unique_id=1237856364 instance=ExtResource("2_r4wdr")]
+position = Vector2(7389, -5133)
+rotation = 1.5707964
+
+[node name="hinge60" parent="Hinges" unique_id=1807270977 instance=ExtResource("2_r4wdr")]
+position = Vector2(6052, -5236)
+rotation = -1.5707964
+
 [node name="hinge111" parent="Hinges" unique_id=547822053 instance=ExtResource("2_r4wdr")]
 position = Vector2(540, -300)
 rotation = -1.5707964
 
-[node name="hinge9" parent="Hinges" unique_id=1237856364 instance=ExtResource("2_r4wdr")]
+[node name="hinge9" parent="Hinges" unique_id=338155294 instance=ExtResource("2_r4wdr")]
 position = Vector2(858, -650)
 rotation = 1.5707964
 
@@ -1071,6 +1091,9 @@ position = Vector2(7589, -2333)
 [node name="potato21" parent="Creatures/Potatoes" unique_id=1022116012 instance=ExtResource("6_4p75b")]
 position = Vector2(7605, -2103)
 
+[node name="potato24" parent="Creatures/Potatoes" unique_id=219061609 instance=ExtResource("6_4p75b")]
+position = Vector2(6084, -6788)
+
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1474103667]
 stream = ExtResource("14_xrbqg")
 autoplay = true
@@ -1078,7 +1101,8 @@ max_distance = 5580.0
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=431633690]
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
-[connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]
-[connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
+[connection signal="body_entered" from="Potato Respawns/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_exited"]
+[connection signal="body_entered" from="Potato Respawns/Area2D2" to="Potato Respawns/Area2D2" method="_on_body_entered"]
+[connection signal="body_entered" from="Potato Respawns/Area2D3" to="Potato Respawns/Area2D3" method="_on_body_entered"]

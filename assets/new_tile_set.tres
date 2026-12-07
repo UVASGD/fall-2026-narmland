@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bw3pomlwsqeka" path="res://assets/narmland_tile_set.png" id="2_btyyc"]
 [ext_resource type="Texture2D" uid="uid://bhw35ijppf3vu" path="res://assets/narmland_final_tile_set.png" id="3_6n06g"]
 [ext_resource type="Texture2D" uid="uid://b75drk2vhpei8" path="res://assets/narmland_cosmetics_tile_set.png" id="3_btyyc"]
-[ext_resource type="Texture2D" uid="uid://cmmiivbonofdo" path="res://assets/rock_corner.png" id="5_7x14k"]
+[ext_resource type="Texture2D" uid="uid://dc24gyvbovxww" path="res://assets/level2_tileset.png" id="5_7x14k"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5rfim"]
 texture = ExtResource("1_hqaa3")
@@ -143,6 +143,25 @@ texture_region_size = Vector2i(128, 180)
 texture = ExtResource("5_7x14k")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+3:4/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+3:1/0 = 0
+3:0/0 = 0
 
 [resource]
 tile_size = Vector2i(128, 128)

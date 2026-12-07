@@ -57,6 +57,7 @@ debug_zoom_out={
 
 [layer_names]
 
+2d_physics/layer_1="Saw"
 2d_physics/layer_2="hinge"
 2d_physics/layer_3="legs"
 2d_physics/layer_4="potato"

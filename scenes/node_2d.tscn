@@ -10,8 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://bjlgyy8dlqq3j" path="res://scenes/saw.tscn" id="7_jlbvi"]
 [ext_resource type="PackedScene" uid="uid://bgw0tsbn2ae06" path="res://creatures/frog.tscn" id="8_hh0fu"]
 [ext_resource type="Script" uid="uid://cw6omjf6tafqo" path="res://scripts/pause_button.gd" id="9_pause"]
-[ext_resource type="AudioStream" uid="uid://e0osuxf18ei5" path="res://Adobe-Express-NarmLevel1-1 (1).mp3" id="11_08kqv"]
-[ext_resource type="Texture2D" uid="uid://bn57a7onb2ufg" path="res://assets/narmland_tile_set.png" id="12_f6ptj"]
+[ext_resource type="AudioStream" uid="uid://e0osuxf18ei5" path="res://assets/audio/Adobe-Express-NarmLevel1-1 (1).mp3" id="11_08kqv"]
+[ext_resource type="Texture2D" uid="uid://bw3pomlwsqeka" path="res://assets/narmland_tile_set.png" id="12_f6ptj"]
 [ext_resource type="Texture2D" uid="uid://3hbd5h5m2nwd" path="res://assets/icon.svg" id="13_hsdmi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eeygk"]

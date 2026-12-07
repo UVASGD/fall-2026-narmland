@@ -59,6 +59,51 @@ stiffness = 100.0
 angular_stiffness = 12.0
 metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
 
+[sub_resource type="Resource" id="Resource_b4eqg"]
+script = ExtResource("2_gvxt2")
+body_index_1 = 6
+body_index_2 = 7
+rest = Vector2(20, 0)
+stiffness = 100.0
+angular_stiffness = 12.0
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_d3bfb"]
+script = ExtResource("2_gvxt2")
+body_index_1 = 7
+body_index_2 = 8
+rest = Vector2(20, 0)
+stiffness = 100.0
+angular_stiffness = 12.0
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_icm8c"]
+script = ExtResource("2_gvxt2")
+body_index_1 = 8
+body_index_2 = 9
+rest = Vector2(20, 0)
+stiffness = 100.0
+angular_stiffness = 12.0
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_rm68k"]
+script = ExtResource("2_gvxt2")
+body_index_1 = 9
+body_index_2 = 10
+rest = Vector2(20, 0)
+stiffness = 100.0
+angular_stiffness = 12.0
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
+[sub_resource type="Resource" id="Resource_6v2wy"]
+script = ExtResource("2_gvxt2")
+body_index_1 = 10
+body_index_2 = 11
+rest = Vector2(20, 0)
+stiffness = 100.0
+angular_stiffness = 12.0
+metadata/_custom_type_script = "uid://bds4v0tlnpxnj"
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_acfhi"]
 atlas = ExtResource("3_1dqex")
 region = Rect2(0, 0, 128, 95)
@@ -75,8 +120,8 @@ region = Rect2(0, 0, 170, 70)
 
 [node name="Lerm" type="Node2D" unique_id=619675925 node_paths=PackedStringArray("bodies")]
 script = ExtResource("1_ikl2j")
-bodies = [NodePath("Body/Head"), NodePath("Body/BodyMid"), NodePath("Body/BodyMid2"), NodePath("Body/BodyMid3"), NodePath("Body/BodyMid4"), NodePath("Body/BodyMid5"), NodePath("Body/BodyB")]
-joint_data = Array[ExtResource("2_gvxt2")]([SubResource("Resource_gvxt2"), SubResource("Resource_8y278"), SubResource("Resource_satjo"), SubResource("Resource_m6q3f"), SubResource("Resource_uys1d"), SubResource("Resource_ihum4")])
+bodies = [NodePath("Body/Head"), NodePath("Body/BodyMid"), NodePath("Body/BodyMid2"), NodePath("Body/BodyMid3"), NodePath("Body/BodyMid4"), NodePath("Body/BodyMid5"), NodePath("Body/BodyMid6"), NodePath("Body/BodyMid7"), NodePath("Body/BodyMid8"), NodePath("Body/BodyMid9"), NodePath("Body/BodyMid10"), NodePath("Body/BodyB")]
+joint_data = Array[ExtResource("2_gvxt2")]([SubResource("Resource_gvxt2"), SubResource("Resource_8y278"), SubResource("Resource_satjo"), SubResource("Resource_m6q3f"), SubResource("Resource_uys1d"), SubResource("Resource_ihum4"), SubResource("Resource_b4eqg"), SubResource("Resource_d3bfb"), SubResource("Resource_icm8c"), SubResource("Resource_rm68k"), SubResource("Resource_6v2wy")])
 enabled = true
 
 [node name="Body" type="Node2D" parent="." unique_id=765990849]
@@ -161,6 +206,7 @@ shape = SubResource("CircleShape2D_0up3c")
 
 [node name="BodyMid5" type="RigidBody2D" parent="Body" unique_id=1805244950]
 position = Vector2(250, 0)
+rotation = 3.132866
 collision_layer = 8
 collision_mask = 2
 contact_monitor = true
@@ -175,8 +221,91 @@ texture = SubResource("AtlasTexture_gvxt2")
 scale = Vector2(5, 5)
 shape = SubResource("CircleShape2D_0up3c")
 
-[node name="BodyB" type="RigidBody2D" parent="Body" unique_id=2123177793]
+[node name="BodyMid6" type="RigidBody2D" parent="Body" unique_id=1670948589]
 position = Vector2(300, 0)
+collision_layer = 8
+collision_mask = 2
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="BodyMid" type="Sprite2D" parent="Body/BodyMid6" unique_id=2041034950]
+z_index = -2
+rotation = -0.17802358
+texture = SubResource("AtlasTexture_gvxt2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid6" unique_id=1803899706]
+scale = Vector2(5, 5)
+shape = SubResource("CircleShape2D_0up3c")
+
+[node name="BodyMid7" type="RigidBody2D" parent="Body" unique_id=2123605540]
+position = Vector2(350, 0)
+rotation = 3.132866
+collision_layer = 8
+collision_mask = 2
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="BodyMid" type="Sprite2D" parent="Body/BodyMid7" unique_id=1246510560]
+z_index = -2
+rotation = -0.17802358
+texture = SubResource("AtlasTexture_gvxt2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid7" unique_id=2095449505]
+scale = Vector2(5, 5)
+shape = SubResource("CircleShape2D_0up3c")
+
+[node name="BodyMid8" type="RigidBody2D" parent="Body" unique_id=485279911]
+position = Vector2(400, 0)
+collision_layer = 8
+collision_mask = 2
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="BodyMid" type="Sprite2D" parent="Body/BodyMid8" unique_id=401318718]
+z_index = -2
+rotation = -0.17802358
+texture = SubResource("AtlasTexture_gvxt2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid8" unique_id=947908837]
+scale = Vector2(5, 5)
+shape = SubResource("CircleShape2D_0up3c")
+
+[node name="BodyMid9" type="RigidBody2D" parent="Body" unique_id=1139027333]
+position = Vector2(450, 0)
+rotation = 3.132866
+collision_layer = 8
+collision_mask = 2
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="BodyMid" type="Sprite2D" parent="Body/BodyMid9" unique_id=1360391240]
+z_index = -2
+rotation = -0.17802358
+texture = SubResource("AtlasTexture_gvxt2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid9" unique_id=1831403996]
+scale = Vector2(5, 5)
+shape = SubResource("CircleShape2D_0up3c")
+
+[node name="BodyMid10" type="RigidBody2D" parent="Body" unique_id=1215256713]
+position = Vector2(500, 0)
+rotation = 3.132866
+collision_layer = 8
+collision_mask = 2
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="BodyMid" type="Sprite2D" parent="Body/BodyMid10" unique_id=70243396]
+z_index = -2
+rotation = -0.17802358
+texture = SubResource("AtlasTexture_gvxt2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/BodyMid10" unique_id=238955643]
+scale = Vector2(5, 5)
+shape = SubResource("CircleShape2D_0up3c")
+
+[node name="BodyB" type="RigidBody2D" parent="Body" unique_id=2123177793]
+position = Vector2(550, 0)
 collision_layer = 8
 collision_mask = 2
 contact_monitor = true
@@ -197,4 +326,9 @@ shape = SubResource("CircleShape2D_0up3c")
 [connection signal="body_entered" from="Body/BodyMid3" to="." method="_on_body_entered"]
 [connection signal="body_entered" from="Body/BodyMid4" to="." method="_on_body_entered"]
 [connection signal="body_entered" from="Body/BodyMid5" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Body/BodyMid6" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Body/BodyMid7" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Body/BodyMid8" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Body/BodyMid9" to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Body/BodyMid10" to="." method="_on_body_entered"]
 [connection signal="body_entered" from="Body/BodyB" to="." method="_on_body_entered"]

@@ -43,18 +43,24 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == _my_button():
 		face.change_face("curious")
 		if event.pressed:
-			if other_leg:
-				#make the other leg really heavy
-				other_leg.set_meta("base_mass", other_leg.mass)
-				other_leg.mass = other_leg.mass * 100.0
+			# Only add weight if that foot isn't already on a hinge,
+			# and never save an inflated mass as the base
+			if other_leg and not other_leg.has_meta("base_mass"):
+				# The joint is freed when the Narm dies, so check it before using it
+				var other_joint = other_leg.get("hinge_joint")
+				var anchored : bool = is_instance_valid(other_joint) and not other_joint.node_b.is_empty()
+				if not anchored:
+					other_leg.set_meta("base_mass", other_leg.mass)
+					other_leg.mass *= 10.0   # 100 is very hard on the solver
 			held = true
-			if hinge_joint:
+			if is_instance_valid(hinge_joint):
 				hinge_joint.node_b = NodePath("")
 		else:
 			face.change_face("smile")
 			held = false
 			if other_leg and other_leg.has_meta("base_mass"):
 				other_leg.mass = other_leg.get_meta("base_mass")
+				other_leg.remove_meta("base_mass")
 			# The leg may still be inside a hinge area, where body_entered won't fire again
 			for area in get_tree().get_nodes_in_group("hinge"):
 				if area.overlaps_body(self):
@@ -63,7 +69,7 @@ func _input(event: InputEvent) -> void:
 
 
 func attach_to(hinge: Area2D) -> void:
-	if hinge_joint == null:
+	if not is_instance_valid(hinge_joint):
 		return
 	hinge_joint.global_position = hinge.global_position
 	hinge_joint.node_b = hinge.get_parent().get_path()

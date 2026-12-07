@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var narmScene = preload("res://scenes/narm.tscn")
 @onready var narm2Scene = preload("res://scenes/Narm2.0/narm_2_0.tscn")
+var cam_node
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	narm_revive() # Replace with function body.
@@ -13,12 +14,15 @@ func _process(delta: float) -> void:
 			child.queue_free()
 		Global.narmDead = false
 		narm_revive()
-	
+	Global.camYPos = cam_node.global_position.y
 
 func narm_revive() -> void:
 	print("revive")
 	var narmInstance = narmScene.instantiate()
-	#var narmInstance2 = narm2Scene.instantiate()
 	narmInstance.z_index = 10
+	for child in narmInstance.get_children():
+		if child is RigidBody2D:
+			for cam in child.get_children():
+				if cam is Camera2D:
+					cam_node = cam 
 	add_child(narmInstance)
-	#add_child(narmInstance2)

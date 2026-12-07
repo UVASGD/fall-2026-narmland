@@ -1,4 +1,8 @@
 [gd_scene format=3 uid="uid://cr4ro8cvp5lm8"]
 
-[node name="Play" type="Button" unique_id=1287114013]
-text = "Play"
+[ext_resource type="Texture2D" uid="uid://bwivhvbk7ph17" path="res://assets/quit.png" id="1_noh4i"]
+
+[node name="TextureButton" type="TextureButton" unique_id=653245680]
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("1_noh4i")

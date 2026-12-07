@@ -21,7 +21,11 @@
 [ext_resource type="PackedScene" uid="uid://bcyaw12pattir" path="res://scenes/narm_npc.tscn" id="15_4i3tx"]
 [ext_resource type="AudioStream" uid="uid://be4a5a12i3bdv" path="res://assets/Narmland2.mp3" id="15_dv7nr"]
 [ext_resource type="PackedScene" uid="uid://b4qm71dla3hcl" path="res://scenes/venus_fly_trap.tscn" id="16_lgrt7"]
+[ext_resource type="Script" uid="uid://b7x1b275ju57r" path="res://scenes/smoking_frog_room.gd" id="16_m65uy"]
 [ext_resource type="Script" uid="uid://btqy2qm6fnq6q" path="res://scenes/narm_npc.gd" id="16_w4tp6"]
+[ext_resource type="AudioStream" uid="uid://bvjdwmyxhegf7" path="res://assets/audio/NarmFrog2.mp3" id="17_nsq70"]
+[ext_resource type="AudioStream" uid="uid://blay4kirujb4a" path="res://assets/audio/Coughing1.mp3" id="18_rnkfl"]
+[ext_resource type="AudioStream" uid="uid://dn5rspxnifyyk" path="res://assets/audio/Coughing2.mp3" id="19_ubi46"]
 [ext_resource type="Script" uid="uid://cferpgvjnr7q0" path="res://scenes/tool.gd" id="20_itxlw"]
 [ext_resource type="AudioStream" uid="uid://b5lwyd6xmbhba" path="res://assets/Narmland3.3.mp3" id="22_t3lbx"]
 
@@ -1285,15 +1289,19 @@ shape = SubResource("RectangleShape2D_b3g0d")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=1592813316]
 position = Vector2(3061, -1473)
-script = ExtResource("7_4p75b")
-potato_scene = ExtResource("6_4p75b")
-respawn_position_x = 1742
-respawn_position_y = -1102
+script = ExtResource("16_m65uy")
+main_sound = ExtResource("17_nsq70")
+cough_sounds = Array[AudioStream]([ExtResource("18_rnkfl"), ExtResource("19_ubi46")])
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D2" unique_id=2095430180]
-visible = false
 position = Vector2(-3081, 1384)
 polygon = PackedVector2Array(757, -4723, 754, -5530, 986, -5540, 979, -6839, 2124, -6864, 2063, -7736, 2064, -7787, 2067, -7888, 2071, -7990, 2887, -7985, 2881, -7710, 2512, -7679, 2501, -6408, 1375, -6418, 1350, -5621, 1644, -5591, 1628, -4647, 746, -4587, 746, -4589)
+
+[node name="MainSound" type="AudioStreamPlayer2D" parent="Area2D2" unique_id=1203594827]
+
+[node name="CoughSound" type="AudioStreamPlayer2D" parent="Area2D2" unique_id=792953652]
+
+[node name="CoughSoundTimer" type="Timer" parent="Area2D2" unique_id=1766275647]
 
 [node name="Saws" type="Node2D" parent="." unique_id=689252759]
 
@@ -1582,3 +1590,4 @@ position = Vector2(2821, -14343)
 [connection signal="body_exited" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_exited"]
 [connection signal="body_entered" from="Potato Respawns/Area2D2" to="Potato Respawns/Area2D2" method="_on_body_entered"]
 [connection signal="body_entered" from="Potato Respawns/Area2D3" to="Potato Respawns/Area2D3" method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D2" to="Area2D2" method="_on_body_exited"]

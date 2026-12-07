@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bqvffhtg1lco3" path="res://assets/hinge.png" id="2_onha5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2lald"]
+size = Vector2(24, 26)
 
 [node name="VenusFlyTrap" type="StaticBody2D" unique_id=825286552]
 script = ExtResource("1_hnmpv")

@@ -27,7 +27,11 @@
 [ext_resource type="AudioStream" uid="uid://blay4kirujb4a" path="res://assets/audio/Coughing1.mp3" id="18_rnkfl"]
 [ext_resource type="AudioStream" uid="uid://dn5rspxnifyyk" path="res://assets/audio/Coughing2.mp3" id="19_ubi46"]
 [ext_resource type="Script" uid="uid://cferpgvjnr7q0" path="res://scenes/tool.gd" id="20_itxlw"]
+[ext_resource type="PackedScene" uid="uid://bgw0tsbn2ae06" path="res://creatures/frog.tscn" id="20_rnkfl"]
 [ext_resource type="AudioStream" uid="uid://b5lwyd6xmbhba" path="res://assets/Narmland3.3.mp3" id="22_t3lbx"]
+[ext_resource type="PackedScene" uid="uid://b61qv7tfd0vk3" path="res://creatures/lerm.tscn" id="26_ubi46"]
+[ext_resource type="AudioStream" uid="uid://ktglwp362nex" path="res://assets/HeavenMain.mp3" id="31_dgysm"]
+[ext_resource type="Texture2D" uid="uid://bvpnjnybpeg02" path="res://assets/instructions.png" id="31_ihnt8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3g0d"]
 size = Vector2(2847, 171.5)
@@ -47,7 +51,7 @@ z_index = -1
 position = Vector2(1134.1187, -2236.1267)
 scale = Vector2(1.5337505, 1.3260027)
 texture = ExtResource("4_xrbqg")
-offset = Vector2(0, 1000)
+offset = Vector2(0, 2000)
 
 [node name="Level2Parralax" type="Parallax2D" parent="Backgrounds" unique_id=1181587000]
 scroll_offset = Vector2(21, -7934)
@@ -55,11 +59,11 @@ script = ExtResource("4_rqtnr")
 
 [node name="Background2" type="Sprite2D" parent="Backgrounds/Level2Parralax" unique_id=1372260142]
 z_index = -1
-position = Vector2(5626, -9443)
+position = Vector2(5879, -9443)
 rotation = -3.1415925
 scale = Vector2(5.873488, -6.1114244)
 texture = ExtResource("4_o5wbv")
-offset = Vector2(0, 1000)
+offset = Vector2(0, 1750)
 
 [node name="Level1Parrallax" type="Parallax2D" parent="Backgrounds" unique_id=1941471117]
 scroll_scale = Vector2(0.5, 0.5)
@@ -1265,6 +1269,36 @@ position = Vector2(1614, -427)
 
 [node name="Creatures" type="Node" parent="." unique_id=1911094492]
 
+[node name="Frog" parent="Creatures" unique_id=1108721984 instance=ExtResource("20_rnkfl")]
+position = Vector2(9828, -7881)
+
+[node name="Frog2" parent="Creatures" unique_id=1667470045 instance=ExtResource("20_rnkfl")]
+position = Vector2(8099, -7954)
+
+[node name="Frog3" parent="Creatures" unique_id=284792958 instance=ExtResource("20_rnkfl")]
+position = Vector2(6928, -7898)
+
+[node name="Frog4" parent="Creatures" unique_id=994250476 instance=ExtResource("20_rnkfl")]
+position = Vector2(5857, -8639)
+
+[node name="Frog5" parent="Creatures" unique_id=1965148387 instance=ExtResource("20_rnkfl")]
+position = Vector2(3231, -7993)
+
+[node name="Frog6" parent="Creatures" unique_id=719633640 instance=ExtResource("20_rnkfl")]
+position = Vector2(2523, -9582)
+
+[node name="Frog7" parent="Creatures" unique_id=1231808541 instance=ExtResource("20_rnkfl")]
+position = Vector2(3796, -11674)
+
+[node name="Frog8" parent="Creatures" unique_id=1261287209 instance=ExtResource("20_rnkfl")]
+position = Vector2(1964, -12332)
+
+[node name="Frog9" parent="Creatures" unique_id=1158628968 instance=ExtResource("20_rnkfl")]
+position = Vector2(5615, -16088)
+
+[node name="Frog10" parent="Creatures" unique_id=222639848 instance=ExtResource("20_rnkfl")]
+position = Vector2(6677, -19441)
+
 [node name="Light Friend" parent="Creatures" unique_id=320136509 instance=ExtResource("2_bhu28")]
 position = Vector2(4616, -4684)
 
@@ -1485,6 +1519,9 @@ position = Vector2(7341.9995, -11932.001)
 rotation = 3.1415927
 scale = Vector2(1.2, 1.2)
 
+[node name="Lerm" parent="Creatures" unique_id=619675925 instance=ExtResource("26_ubi46")]
+position = Vector2(5665, -11740)
+
 [node name="Area2D3" type="Area2D" parent="." unique_id=956248111]
 
 [node name="Breakable Tile12" parent="." unique_id=1573805683 instance=ExtResource("8_y8ti4")]
@@ -1538,7 +1575,27 @@ autoplay = true
 max_distance = 4096.0
 parameters/looping = true
 
+[node name="AudioStreamPlayer2D6" type="AudioStreamPlayer2D" parent="Audio" unique_id=704689337]
+position = Vector2(4036, -25845)
+stream = ExtResource("31_dgysm")
+autoplay = true
+max_distance = 4096.0
+parameters/looping = true
+
+[node name="AudioStreamPlayer2D7" type="AudioStreamPlayer2D" parent="Audio" unique_id=437902721]
+position = Vector2(4126, -18706)
+stream = ExtResource("31_dgysm")
+autoplay = true
+max_distance = 4096.0
+parameters/looping = true
+
 [node name="DarkArea" type="Node" parent="." unique_id=494880112]
+
+[node name="InstructionsSign" type="Sprite2D" parent="." unique_id=1609627372]
+position = Vector2(782, 308.00003)
+rotation = -3.1415925
+scale = Vector2(-1.3848999, -1.2079285)
+texture = ExtResource("31_ihnt8")
 
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_entered"]

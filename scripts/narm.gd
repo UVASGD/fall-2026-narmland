@@ -28,7 +28,8 @@ func _draw() -> void:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	global_position = Vector2(500, 72)
+	#global_position = Vector2(500, 72)
+	global_position = Vector2(1750, -19500)
 	for child in get_children():
 		if child is RigidBody2D:
 			rigidbody_children.append(child)

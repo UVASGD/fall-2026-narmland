@@ -11,6 +11,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("revive"):
 		for child in get_tree().get_nodes_in_group("narm"):
+			# queue_free waits until the end of the frame, so stop the old Narm now,
+			# or it can set Global.narmDead again and kill the new one
+			child.process_mode = Node.PROCESS_MODE_DISABLED
 			child.queue_free()
 		Global.narmDead = false
 		narm_revive()

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b1uxtft61ddjk"]
 
-[ext_resource type="Texture2D" uid="uid://3hbd5h5m2nwd" path="res://assets/icon.svg" id="1_4tjwi"]
+[ext_resource type="Texture2D" uid="uid://bxui074n1ujv" path="res://assets/lightbug.png" id="1_4tjwi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hh0fu"]
 radius = 63.03174
@@ -21,6 +21,7 @@ collision_mask = 5
 mass = 0.5
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=429595600]
+position = Vector2(336, 258)
 texture = ExtResource("1_4tjwi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=113912394]

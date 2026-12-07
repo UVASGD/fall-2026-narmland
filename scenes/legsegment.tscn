@@ -13,6 +13,7 @@ size = Vector2(4.5, 5.5)
 collision_layer = 4
 collision_mask = 3
 input_pickable = true
+continuous_cd = 2
 angular_damp = 100.0
 script = ExtResource("1_22trx")
 

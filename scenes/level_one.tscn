@@ -4,17 +4,24 @@
 [ext_resource type="PackedScene" uid="uid://bjlgyy8dlqq3j" path="res://scenes/saw.tscn" id="2_5rfim"]
 [ext_resource type="PackedScene" uid="uid://b1uxtft61ddjk" path="res://scenes/friends/light creature/light_friend.tscn" id="2_bhu28"]
 [ext_resource type="PackedScene" uid="uid://fxoic5u7ywpn" path="res://scenes/hinge.tscn" id="2_r4wdr"]
+[ext_resource type="Script" uid="uid://dfw0iyvtvx88f" path="res://scenes/level_1_parrallax.gd" id="2_unjau"]
 [ext_resource type="Texture2D" uid="uid://djire061ekvxn" path="res://assets/narmland_background1.png" id="2_y8ti4"]
 [ext_resource type="TileSet" uid="uid://csrnfdpwy2q1a" path="res://assets/new_tile_set.tres" id="4_5rfim"]
 [ext_resource type="Texture2D" uid="uid://bo0cptps5c3pd" path="res://assets/narmland_background_2.png" id="4_o5wbv"]
+[ext_resource type="Script" uid="uid://cni7j6et1qgsp" path="res://scenes/level_2_parralax.gd" id="4_rqtnr"]
 [ext_resource type="Texture2D" uid="uid://uq4okqmefi7g" path="res://assets/narmland_background3.png" id="4_xrbqg"]
 [ext_resource type="PackedScene" uid="uid://k11rt806ythl" path="res://scenes/potato.tscn" id="6_4p75b"]
+[ext_resource type="Script" uid="uid://sb4rbodqagqe" path="res://scenes/level_3_parralax.gd" id="6_vfeen"]
 [ext_resource type="Script" uid="uid://skuxkppljb3y" path="res://scenes/potato_respawn_area.gd" id="7_4p75b"]
 [ext_resource type="Script" uid="uid://bc6ggam521tmi" path="res://potato_respawn_area_2.gd" id="7_s6ikc"]
 [ext_resource type="Script" uid="uid://coo58v8knairr" path="res://potato_respawn_area_3.gd" id="8_dv7nr"]
 [ext_resource type="PackedScene" uid="uid://dlpoiakys3onx" path="res://scenes/breakable_tile.tscn" id="8_y8ti4"]
 [ext_resource type="PackedScene" uid="uid://bbu6duors6wx3" path="res://creatures/smoking_frog.tscn" id="9_astit"]
 [ext_resource type="AudioStream" uid="uid://e0osuxf18ei5" path="res://assets/audio/Adobe-Express-NarmLevel1-1 (1).mp3" id="14_xrbqg"]
+[ext_resource type="PackedScene" uid="uid://bcyaw12pattir" path="res://scenes/narm_npc.tscn" id="15_4i3tx"]
+[ext_resource type="AudioStream" uid="uid://be4a5a12i3bdv" path="res://assets/Narmland2.mp3" id="15_dv7nr"]
+[ext_resource type="Script" uid="uid://btqy2qm6fnq6q" path="res://scenes/narm_npc.gd" id="16_w4tp6"]
+[ext_resource type="Script" uid="uid://cferpgvjnr7q0" path="res://scenes/tool.gd" id="20_itxlw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3g0d"]
 size = Vector2(2847, 171.5)
@@ -24,24 +31,36 @@ script = ExtResource("1_t18mc")
 
 [node name="Backgrounds" type="Node" parent="." unique_id=751135013]
 
-[node name="Parallax2D" type="Parallax2D" parent="Backgrounds" unique_id=358671673]
+[node name="Level3Parralax" type="Parallax2D" parent="Backgrounds" unique_id=358671673]
 scale = Vector2(5.375099, 6.9906597)
-scroll_scale = Vector2(0.5, 0.5)
-scroll_offset = Vector2(4850, -3096.0002)
+scroll_offset = Vector2(24, -15395)
+script = ExtResource("6_vfeen")
 
-[node name="Background3" type="Sprite2D" parent="Backgrounds/Parallax2D" unique_id=677094534]
-position = Vector2(309.57565, -2486.3171)
+[node name="Background3" type="Sprite2D" parent="Backgrounds/Level3Parralax" unique_id=677094534]
+position = Vector2(1248.7212, -689.63446)
 scale = Vector2(1.5337505, 1.3260027)
 texture = ExtResource("4_xrbqg")
+offset = Vector2(0, 1000)
 
-[node name="Background" type="Sprite2D" parent="Backgrounds/Parallax2D" unique_id=1273255826]
-texture = ExtResource("2_y8ti4")
+[node name="Level2Parralax" type="Parallax2D" parent="Backgrounds" unique_id=1181587000]
+scroll_offset = Vector2(21, -7934)
+script = ExtResource("4_rqtnr")
 
-[node name="Background2" type="Sprite2D" parent="Backgrounds/Parallax2D" unique_id=1372260142]
-position = Vector2(201.48474, -1163.5525)
+[node name="Background2" type="Sprite2D" parent="Backgrounds/Level2Parralax" unique_id=1372260142]
+position = Vector2(6132.9995, -3879.0002)
 rotation = -3.1415925
-scale = Vector2(1.0927218, -0.87422717)
+scale = Vector2(5.873488, -6.1114244)
 texture = ExtResource("4_o5wbv")
+offset = Vector2(0, 1000)
+
+[node name="Level1Parrallax" type="Parallax2D" parent="Backgrounds" unique_id=1941471117]
+scroll_scale = Vector2(0.5, 0.5)
+script = ExtResource("2_unjau")
+
+[node name="Background" type="Sprite2D" parent="Backgrounds/Level1Parrallax" unique_id=1273255826]
+position = Vector2(4850, -3096.0002)
+scale = Vector2(5.375099, 6.9906597)
+texture = ExtResource("2_y8ti4")
 
 [node name="Potato Respawns" type="Node" parent="." unique_id=1921662244]
 
@@ -961,6 +980,22 @@ rotation = -1.5707964
 position = Vector2(9314, -7504.0005)
 rotation = 1.5707964
 
+[node name="hinge112" parent="Hinges" unique_id=1496371460 instance=ExtResource("2_r4wdr")]
+position = Vector2(5617.001, -6630.9995)
+rotation = 1.5707964
+
+[node name="hinge113" parent="Hinges" unique_id=174977926 instance=ExtResource("2_r4wdr")]
+position = Vector2(6373, -6691.9995)
+rotation = 3.1381931
+
+[node name="hinge114" parent="Hinges" unique_id=807818288 instance=ExtResource("2_r4wdr")]
+position = Vector2(7229.0005, -6694.9995)
+rotation = 3.1381931
+
+[node name="hinge115" parent="Hinges" unique_id=1120997225 instance=ExtResource("2_r4wdr")]
+position = Vector2(4280.0005, -21483)
+rotation = 0.02852273
+
 [node name="Saws" type="Node2D" parent="." unique_id=689252759]
 
 [node name="saw16" parent="Saws" unique_id=708257039 instance=ExtResource("2_5rfim")]
@@ -1019,6 +1054,12 @@ position = Vector2(4616, -4684)
 [node name="SmokingFrog" parent="Creatures" unique_id=1025243885 instance=ExtResource("9_astit")]
 position = Vector2(1133, -5063)
 scale = Vector2(2, 2)
+
+[node name="narm_npc1" parent="Creatures" unique_id=907366097 instance=ExtResource("15_4i3tx")]
+modulate = Color(1, 0.12156863, 1, 1)
+position = Vector2(4281, -21145)
+rotation = -1.5639344
+script = ExtResource("16_w4tp6")
 
 [node name="Potatoes" type="Node" parent="Creatures" unique_id=1273562933]
 
@@ -1094,12 +1135,33 @@ position = Vector2(7605, -2103)
 [node name="potato24" parent="Creatures/Potatoes" unique_id=219061609 instance=ExtResource("6_4p75b")]
 position = Vector2(6084, -6788)
 
+[node name="potato25" parent="Creatures/Potatoes" unique_id=478432515 instance=ExtResource("6_4p75b")]
+position = Vector2(6724, -5051)
+
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1474103667]
 stream = ExtResource("14_xrbqg")
 autoplay = true
 max_distance = 5580.0
+parameters/looping = true
+
+[node name="AudioStreamPlayer2D3" type="AudioStreamPlayer2D" parent="." unique_id=1657301167]
+position = Vector2(6249, -6821)
+stream = ExtResource("14_xrbqg")
+autoplay = true
+max_distance = 5580.0
+parameters/looping = true
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=785376523]
+position = Vector2(4814, -3510)
+stream = ExtResource("15_dv7nr")
+autoplay = true
+max_distance = 5580.0
+parameters/looping = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=431633690]
+
+[node name="EditorTool" type="Node2D" parent="." unique_id=1713007199]
+script = ExtResource("20_itxlw")
 
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_entered"]

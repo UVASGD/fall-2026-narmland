@@ -1394,6 +1394,9 @@ position = Vector2(9077, -9837)
 [node name="potato20" parent="Creatures/Potatoes" unique_id=2107781409 instance=ExtResource("6_4p75b")]
 position = Vector2(2821, -14343)
 
+[node name="potato21" parent="Creatures/Potatoes" unique_id=578558087 instance=ExtResource("6_4p75b")]
+position = Vector2(4523, -2533)
+
 [node name="VenusFlyTraps" type="Node" parent="Creatures" unique_id=1071987913]
 
 [node name="VenusFlyTrap" parent="Creatures/VenusFlyTraps" unique_id=825286552 instance=ExtResource("16_lgrt7")]

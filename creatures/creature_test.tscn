@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://dy6fqmsd8t7s1"]
 
+[ext_resource type="PackedScene" uid="uid://b61qv7tfd0vk3" path="res://creatures/lerm.tscn" id="1_b6p4i"]
 [ext_resource type="PackedScene" uid="uid://dlqvxpswfymb4" path="res://creatures/debug_click_n_drag.tscn" id="1_hpb6t"]
 [ext_resource type="Texture2D" uid="uid://dlgoi4yl7ie8c" path="res://assets/ground_01.png" id="1_q8e4o"]
-[ext_resource type="Script" uid="uid://dqqr0hyicoj45" path="res://scenes/floor_28.gd" id="2_5fn42"]
-[ext_resource type="PackedScene" uid="uid://b083u567uxf80" path="res://creatures/lizard.tscn" id="3_5fn42"]
-[ext_resource type="PackedScene" uid="uid://bgw0tsbn2ae06" path="res://creatures/frog.tscn" id="5_lr6pm"]
-[ext_resource type="PackedScene" uid="uid://b61qv7tfd0vk3" path="res://creatures/lerm.tscn" id="4_hpb6t"]
-
+[ext_resource type="Script" uid="uid://dqqr0hyicoj45" path="res://scripts/floor_28.gd" id="2_5fn42"]
+[ext_resource type="PackedScene" uid="uid://bgw0tsbn2ae06" path="res://creatures/frog.tscn" id="6_7nldu"]
+[ext_resource type="PackedScene" uid="uid://bor5ajw3s0bxj" path="res://scenes/narm.tscn" id="6_8luil"]
+[ext_resource type="PackedScene" uid="uid://dp3wo6upg4o5w" path="res://creatures/goober.tscn" id="6_b6p4i"]
+[ext_resource type="PackedScene" uid="uid://nx4mqginxxcj" path="res://creatures/honse.tscn" id="6_d0v51"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rhpbe"]
 size = Vector2(1351.6467, 44.3295)
@@ -14,15 +15,6 @@ size = Vector2(1351.6467, 44.3295)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_minqh"]
 
 [node name="Node2D" type="Node2D" unique_id=1970441297]
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1759089749]
-position = Vector2(607, 529)
-zoom = Vector2(0.5, 0.5)
-
-[node name="Debug grabber" parent="." unique_id=1092314908 instance=ExtResource("1_hpb6t")]
-position = Vector2(472, 432)
-grab_stiffness = 100.0
-grab_damping = 10.0
 
 [node name="Walls" type="Node2D" parent="." unique_id=1186846688]
 
@@ -427,19 +419,37 @@ position = Vector2(-26.727783, 7.8124847)
 scale = Vector2(1.34077, 2.04456)
 shape = SubResource("RectangleShape2D_rhpbe")
 
-[node name="Lerm" parent="." unique_id=619675925 node_paths=PackedStringArray("target") instance=ExtResource("4_hpb6t")]
-position = Vector2(587, 713)
-target = NodePath("Target")
-burrow_thrust = 5000.0
-launch_speed_boost = 200.0
-recover_time = 3.0
+[node name="target" type="Node2D" parent="." unique_id=665448801]
+position = Vector2(560, 191)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1759089749]
+position = Vector2(495, 405)
+
+[node name="Debug grabber" parent="." unique_id=1092314908 instance=ExtResource("1_hpb6t")]
+position = Vector2(472, 432)
+grab_stiffness = 100.0
+grab_damping = 10.0
+
+[node name="Goober" parent="." unique_id=123857550 instance=ExtResource("6_b6p4i")]
+position = Vector2(458, 249)
+
+[node name="Lerm" parent="." unique_id=619675925 node_paths=PackedStringArray("target") instance=ExtResource("1_b6p4i")]
+position = Vector2(596, 701)
+target = NodePath("../target")
+burrow_thrust = 10000.0
+recover_time = 5.0
 burrow_drag = 1.0
 
-[node name="Target" type="Node2D" parent="Lerm" unique_id=2091916396]
-position = Vector2(-27, -574)
+[node name="Frog" parent="." unique_id=1108721984 instance=ExtResource("6_7nldu")]
+position = Vector2(611, 389)
 
-[node name="Frog" parent="." unique_id=1108721984 instance=ExtResource("5_lr6pm")]
-position = Vector2(637, 362)
+[node name="Honse" parent="." unique_id=36103947 instance=ExtResource("6_d0v51")]
+process_mode = 4
+position = Vector2(1144, 652)
+
+[node name="Narm" parent="." unique_id=907366097 instance=ExtResource("6_8luil")]
+process_mode = 4
+position = Vector2(-459, 225)
 
 [connection signal="area_entered" from="Walls/brokenWall/Area2D" to="Walls/brokenWall" method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Walls/brokenWall/Area2D" to="Walls/brokenWall" method="_on_area_2d_body_entered"]

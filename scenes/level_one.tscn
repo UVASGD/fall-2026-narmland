@@ -28,13 +28,9 @@
 [ext_resource type="AudioStream" uid="uid://dn5rspxnifyyk" path="res://assets/audio/Coughing2.mp3" id="19_ubi46"]
 [ext_resource type="Script" uid="uid://cferpgvjnr7q0" path="res://scenes/tool.gd" id="20_itxlw"]
 [ext_resource type="AudioStream" uid="uid://b5lwyd6xmbhba" path="res://assets/Narmland3.3.mp3" id="22_t3lbx"]
-[ext_resource type="Script" uid="uid://c0dqxowgtwmcj" path="res://scenes/darkness_area.gd" id="24_ilbkt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3g0d"]
 size = Vector2(2847, 171.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sf2mx"]
-size = Vector2(2705, 2404)
 
 [node name="LevelOne" type="Node2D" unique_id=1595829608]
 script = ExtResource("1_t18mc")
@@ -1237,60 +1233,6 @@ rotation = -10.975496
 position = Vector2(3490.0002, -4932)
 rotation = -1.5707964
 
-[node name="hinge" parent="." unique_id=54513790 instance=ExtResource("2_r4wdr")]
-position = Vector2(540, -300)
-rotation = 4.712389
-
-[node name="potato" parent="." unique_id=204827383 instance=ExtResource("6_4p75b")]
-position = Vector2(7185, -2116)
-
-[node name="potato2" parent="." unique_id=669712463 instance=ExtResource("6_4p75b")]
-position = Vector2(7294, -2120)
-
-[node name="potato3" parent="." unique_id=1362636318 instance=ExtResource("6_4p75b")]
-position = Vector2(7231, -2043)
-
-[node name="potato4" parent="." unique_id=299788341 instance=ExtResource("6_4p75b")]
-position = Vector2(7361, -1952)
-
-[node name="potato5" parent="." unique_id=610590630 instance=ExtResource("6_4p75b")]
-position = Vector2(7228, -1927)
-
-[node name="potato6" parent="." unique_id=409911706 instance=ExtResource("6_4p75b")]
-position = Vector2(7562, -1955)
-
-[node name="potato7" parent="." unique_id=790773732 instance=ExtResource("6_4p75b")]
-position = Vector2(7465, -2003)
-
-[node name="potato8" parent="." unique_id=236787879 instance=ExtResource("6_4p75b")]
-position = Vector2(7226, -2214)
-
-[node name="potato9" parent="." unique_id=1873282838 instance=ExtResource("6_4p75b")]
-position = Vector2(7521, -2205)
-
-[node name="potato10" parent="." unique_id=2090097732 instance=ExtResource("6_4p75b")]
-position = Vector2(7305, -1858)
-
-[node name="potato22" parent="." unique_id=1688193196 instance=ExtResource("6_4p75b")]
-position = Vector2(7378, -2364)
-
-[node name="potato23" parent="." unique_id=105258429 instance=ExtResource("6_4p75b")]
-position = Vector2(1742, -1102)
-
-[node name="Light Friend" parent="." unique_id=1596625527 instance=ExtResource("2_bhu28")]
-position = Vector2(4616, -4684)
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1415024266]
-position = Vector2(1319, -371)
-script = ExtResource("7_4p75b")
-potato_scene = ExtResource("6_4p75b")
-respawn_position_x = 1742
-respawn_position_y = -1102
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=394585344]
-position = Vector2(347, 104)
-shape = SubResource("RectangleShape2D_b3g0d")
-
 [node name="Area2D2" type="Area2D" parent="." unique_id=1592813316]
 position = Vector2(3061, -1473)
 script = ExtResource("16_m65uy")
@@ -1353,6 +1295,193 @@ script = ExtResource("16_w4tp6")
 [node name="potato25" parent="Creatures/Potatoes" unique_id=478432515 instance=ExtResource("6_4p75b")]
 position = Vector2(6724, -5051)
 
+[node name="potato" parent="Creatures/Potatoes" unique_id=204827383 instance=ExtResource("6_4p75b")]
+position = Vector2(7185, -2116)
+
+[node name="potato2" parent="Creatures/Potatoes" unique_id=669712463 instance=ExtResource("6_4p75b")]
+position = Vector2(7294, -2120)
+
+[node name="potato3" parent="Creatures/Potatoes" unique_id=1362636318 instance=ExtResource("6_4p75b")]
+position = Vector2(7231, -2043)
+
+[node name="potato4" parent="Creatures/Potatoes" unique_id=299788341 instance=ExtResource("6_4p75b")]
+position = Vector2(7361, -1952)
+
+[node name="potato5" parent="Creatures/Potatoes" unique_id=610590630 instance=ExtResource("6_4p75b")]
+position = Vector2(7228, -1927)
+
+[node name="potato6" parent="Creatures/Potatoes" unique_id=409911706 instance=ExtResource("6_4p75b")]
+position = Vector2(7562, -1955)
+
+[node name="potato7" parent="Creatures/Potatoes" unique_id=790773732 instance=ExtResource("6_4p75b")]
+position = Vector2(7465, -2003)
+
+[node name="potato8" parent="Creatures/Potatoes" unique_id=236787879 instance=ExtResource("6_4p75b")]
+position = Vector2(7226, -2214)
+
+[node name="potato9" parent="Creatures/Potatoes" unique_id=1873282838 instance=ExtResource("6_4p75b")]
+position = Vector2(7521, -2205)
+
+[node name="potato10" parent="Creatures/Potatoes" unique_id=2090097732 instance=ExtResource("6_4p75b")]
+position = Vector2(7305, -1858)
+
+[node name="potato22" parent="Creatures/Potatoes" unique_id=1688193196 instance=ExtResource("6_4p75b")]
+position = Vector2(7378, -2364)
+
+[node name="potato23" parent="Creatures/Potatoes" unique_id=105258429 instance=ExtResource("6_4p75b")]
+position = Vector2(1742, -1102)
+
+[node name="potato11" parent="Creatures/Potatoes" unique_id=1791153756 instance=ExtResource("6_4p75b")]
+position = Vector2(7638, -6702)
+
+[node name="potato12" parent="Creatures/Potatoes" unique_id=945441415 instance=ExtResource("6_4p75b")]
+position = Vector2(6886, -2631)
+
+[node name="potato36" parent="Creatures/Potatoes" unique_id=1063784994 instance=ExtResource("6_4p75b")]
+position = Vector2(7126, -2233)
+
+[node name="potato26" parent="Creatures/Potatoes" unique_id=773976437 instance=ExtResource("6_4p75b")]
+position = Vector2(7325, -2041)
+
+[node name="potato27" parent="Creatures/Potatoes" unique_id=972233593 instance=ExtResource("6_4p75b")]
+position = Vector2(7129, -2011)
+
+[node name="potato28" parent="Creatures/Potatoes" unique_id=2111197901 instance=ExtResource("6_4p75b")]
+position = Vector2(7452, -1868)
+
+[node name="potato29" parent="Creatures/Potatoes" unique_id=1309572700 instance=ExtResource("6_4p75b")]
+position = Vector2(7287, -2299)
+
+[node name="potato30" parent="Creatures/Potatoes" unique_id=2131338441 instance=ExtResource("6_4p75b")]
+position = Vector2(7467, -2300)
+
+[node name="potato31" parent="Creatures/Potatoes" unique_id=68598349 instance=ExtResource("6_4p75b")]
+position = Vector2(7389, -2211)
+
+[node name="potato32" parent="Creatures/Potatoes" unique_id=1835048889 instance=ExtResource("6_4p75b")]
+position = Vector2(7142, -2346)
+
+[node name="potato33" parent="Creatures/Potatoes" unique_id=913926129 instance=ExtResource("6_4p75b")]
+position = Vector2(7589, -2333)
+
+[node name="potato34" parent="Creatures/Potatoes" unique_id=1022116012 instance=ExtResource("6_4p75b")]
+position = Vector2(7605, -2103)
+
+[node name="potato35" parent="Creatures/Potatoes" unique_id=219061609 instance=ExtResource("6_4p75b")]
+position = Vector2(6084, -6788)
+
+[node name="potato13" parent="Creatures/Potatoes" unique_id=1145013237 instance=ExtResource("6_4p75b")]
+position = Vector2(5338, -8964)
+
+[node name="potato14" parent="Creatures/Potatoes" unique_id=2083105348 instance=ExtResource("6_4p75b")]
+position = Vector2(10493, -8441)
+
+[node name="potato15" parent="Creatures/Potatoes" unique_id=708730766 instance=ExtResource("6_4p75b")]
+position = Vector2(6943, -9962)
+
+[node name="potato16" parent="Creatures/Potatoes" unique_id=1765169793 instance=ExtResource("6_4p75b")]
+position = Vector2(4552, -12422)
+
+[node name="potato17" parent="Creatures/Potatoes" unique_id=1290114126 instance=ExtResource("6_4p75b")]
+position = Vector2(3898, -13420)
+
+[node name="potato18" parent="Creatures/Potatoes" unique_id=1482833949 instance=ExtResource("6_4p75b")]
+position = Vector2(3503, -10126)
+
+[node name="potato19" parent="Creatures/Potatoes" unique_id=1492693001 instance=ExtResource("6_4p75b")]
+position = Vector2(9077, -9837)
+
+[node name="potato20" parent="Creatures/Potatoes" unique_id=2107781409 instance=ExtResource("6_4p75b")]
+position = Vector2(2821, -14343)
+
+[node name="VenusFlyTraps" type="Node" parent="Creatures" unique_id=1071987913]
+
+[node name="VenusFlyTrap" parent="Creatures/VenusFlyTraps" unique_id=825286552 instance=ExtResource("16_lgrt7")]
+position = Vector2(7099, -1818)
+rotation = 3.1415927
+
+[node name="VenusFlyTrap2" parent="Creatures/VenusFlyTraps" unique_id=68014388 instance=ExtResource("16_lgrt7")]
+position = Vector2(7246, -1819)
+rotation = 3.1415927
+
+[node name="VenusFlyTrap3" parent="Creatures/VenusFlyTraps" unique_id=1845597662 instance=ExtResource("16_lgrt7")]
+position = Vector2(7423, -1821)
+rotation = 3.1415927
+
+[node name="VenusFlyTrap4" parent="Creatures/VenusFlyTraps" unique_id=742572384 instance=ExtResource("16_lgrt7")]
+position = Vector2(7600, -1820)
+rotation = 3.1415927
+
+[node name="VenusFlyTrap5" parent="Creatures/VenusFlyTraps" unique_id=1973673067 instance=ExtResource("16_lgrt7")]
+position = Vector2(6235, -6686.0005)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap6" parent="Creatures/VenusFlyTraps" unique_id=1993161103 instance=ExtResource("16_lgrt7")]
+position = Vector2(7770, -6683)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap7" parent="Creatures/VenusFlyTraps" unique_id=713326171 instance=ExtResource("16_lgrt7")]
+position = Vector2(5669, -8523)
+rotation = 4.712389
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap8" parent="Creatures/VenusFlyTraps" unique_id=1361245473 instance=ExtResource("16_lgrt7")]
+position = Vector2(5084.0005, -8863.001)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap9" parent="Creatures/VenusFlyTraps" unique_id=2043695262 instance=ExtResource("16_lgrt7")]
+position = Vector2(10683, -8346)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap10" parent="Creatures/VenusFlyTraps" unique_id=57901188 instance=ExtResource("16_lgrt7")]
+position = Vector2(9259, -9761)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap11" parent="Creatures/VenusFlyTraps" unique_id=935679621 instance=ExtResource("16_lgrt7")]
+position = Vector2(9018, -10914.001)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap12" parent="Creatures/VenusFlyTraps" unique_id=1746084744 instance=ExtResource("16_lgrt7")]
+position = Vector2(3115, -10019)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap13" parent="Creatures/VenusFlyTraps" unique_id=518957264 instance=ExtResource("16_lgrt7")]
+position = Vector2(5079, -10523)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap14" parent="Creatures/VenusFlyTraps" unique_id=956805049 instance=ExtResource("16_lgrt7")]
+position = Vector2(3115, -11681)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap15" parent="Creatures/VenusFlyTraps" unique_id=2020498306 instance=ExtResource("16_lgrt7")]
+position = Vector2(4191, -13338)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap16" parent="Creatures/VenusFlyTraps" unique_id=781102314 instance=ExtResource("16_lgrt7")]
+position = Vector2(5674, -12955)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap17" parent="Creatures/VenusFlyTraps" unique_id=1435714593 instance=ExtResource("16_lgrt7")]
+position = Vector2(6171, -11294.999)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
+[node name="VenusFlyTrap18" parent="Creatures/VenusFlyTraps" unique_id=992546999 instance=ExtResource("16_lgrt7")]
+position = Vector2(7341.9995, -11932.001)
+rotation = 3.1415927
+scale = Vector2(1.2, 1.2)
+
 [node name="Area2D3" type="Area2D" parent="." unique_id=956248111]
 
 [node name="Breakable Tile12" parent="." unique_id=1573805683 instance=ExtResource("8_y8ti4")]
@@ -1364,81 +1493,6 @@ position = Vector2(9282, -7742)
 [node name="Breakable Tile13" parent="." unique_id=1289678589 instance=ExtResource("8_y8ti4")]
 position = Vector2(9154, -7742)
 scale = Vector2(-1, 1)
-
-[node name="potato11" parent="." unique_id=1791153756 instance=ExtResource("6_4p75b")]
-position = Vector2(7638, -6702)
-
-[node name="potato12" parent="." unique_id=945441415 instance=ExtResource("6_4p75b")]
-position = Vector2(6886, -2631)
-
-[node name="Creatures_Potatoes#potato13" parent="." unique_id=1074425316 instance=ExtResource("6_4p75b")]
-position = Vector2(7185, -2116)
-
-[node name="Creatures_Potatoes#potato14" parent="." unique_id=1728928921 instance=ExtResource("6_4p75b")]
-position = Vector2(7294, -2120)
-
-[node name="Creatures_Potatoes#potato15" parent="." unique_id=1555039275 instance=ExtResource("6_4p75b")]
-position = Vector2(7231, -2043)
-
-[node name="Creatures_Potatoes#potato16" parent="." unique_id=1501474182 instance=ExtResource("6_4p75b")]
-position = Vector2(7361, -1952)
-
-[node name="Creatures_Potatoes#potato17" parent="." unique_id=920701965 instance=ExtResource("6_4p75b")]
-position = Vector2(7228, -1927)
-
-[node name="Creatures_Potatoes#potato18" parent="." unique_id=1033849488 instance=ExtResource("6_4p75b")]
-position = Vector2(7562, -1955)
-
-[node name="Creatures_Potatoes#potato19" parent="." unique_id=855565852 instance=ExtResource("6_4p75b")]
-position = Vector2(7465, -2003)
-
-[node name="Creatures_Potatoes#potato20" parent="." unique_id=628957598 instance=ExtResource("6_4p75b")]
-position = Vector2(7226, -2214)
-
-[node name="Creatures_Potatoes#potato21" parent="." unique_id=2073297177 instance=ExtResource("6_4p75b")]
-position = Vector2(7521, -2205)
-
-[node name="Creatures_Potatoes#potato22" parent="." unique_id=828976588 instance=ExtResource("6_4p75b")]
-position = Vector2(7305, -1858)
-
-[node name="Creatures_Potatoes#potato24" parent="." unique_id=1979279560 instance=ExtResource("6_4p75b")]
-position = Vector2(7378, -2364)
-
-[node name="Creatures_Potatoes#potato25" parent="." unique_id=1193602512 instance=ExtResource("6_4p75b")]
-position = Vector2(1742, -1102)
-
-[node name="Creatures_Potatoes#potato23" parent="." unique_id=1063784994 instance=ExtResource("6_4p75b")]
-position = Vector2(7126, -2233)
-
-[node name="Creatures_Potatoes#potato26" parent="." unique_id=773976437 instance=ExtResource("6_4p75b")]
-position = Vector2(7325, -2041)
-
-[node name="Creatures_Potatoes#potato27" parent="." unique_id=972233593 instance=ExtResource("6_4p75b")]
-position = Vector2(7129, -2011)
-
-[node name="Creatures_Potatoes#potato28" parent="." unique_id=2111197901 instance=ExtResource("6_4p75b")]
-position = Vector2(7452, -1868)
-
-[node name="Creatures_Potatoes#potato29" parent="." unique_id=1309572700 instance=ExtResource("6_4p75b")]
-position = Vector2(7287, -2299)
-
-[node name="Creatures_Potatoes#potato30" parent="." unique_id=2131338441 instance=ExtResource("6_4p75b")]
-position = Vector2(7467, -2300)
-
-[node name="Creatures_Potatoes#potato31" parent="." unique_id=68598349 instance=ExtResource("6_4p75b")]
-position = Vector2(7389, -2211)
-
-[node name="Creatures_Potatoes#potato32" parent="." unique_id=1835048889 instance=ExtResource("6_4p75b")]
-position = Vector2(7142, -2346)
-
-[node name="Creatures_Potatoes#potato33" parent="." unique_id=913926129 instance=ExtResource("6_4p75b")]
-position = Vector2(7589, -2333)
-
-[node name="Creatures_Potatoes#potato34" parent="." unique_id=1022116012 instance=ExtResource("6_4p75b")]
-position = Vector2(7605, -2103)
-
-[node name="Creatures_Potatoes#potato35" parent="." unique_id=219061609 instance=ExtResource("6_4p75b")]
-position = Vector2(6084, -6788)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=431633690]
 
@@ -1481,121 +1535,7 @@ autoplay = true
 max_distance = 4096.0
 parameters/looping = true
 
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=431633690]
-
-[node name="VenusFlyTrap" parent="." unique_id=825286552 instance=ExtResource("16_lgrt7")]
-position = Vector2(7099, -1818)
-rotation = 3.1415927
-
-[node name="VenusFlyTrap2" parent="." unique_id=68014388 instance=ExtResource("16_lgrt7")]
-position = Vector2(7246, -1819)
-rotation = 3.1415927
-
-[node name="VenusFlyTrap3" parent="." unique_id=1845597662 instance=ExtResource("16_lgrt7")]
-position = Vector2(7423, -1821)
-rotation = 3.1415927
-
-[node name="VenusFlyTrap4" parent="." unique_id=742572384 instance=ExtResource("16_lgrt7")]
-position = Vector2(7600, -1820)
-rotation = 3.1415927
-
-[node name="VenusFlyTrap5" parent="." unique_id=1973673067 instance=ExtResource("16_lgrt7")]
-position = Vector2(6235, -6686.0005)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap6" parent="." unique_id=1993161103 instance=ExtResource("16_lgrt7")]
-position = Vector2(7770, -6683)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap7" parent="." unique_id=713326171 instance=ExtResource("16_lgrt7")]
-position = Vector2(5669, -8523)
-rotation = 4.712389
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap8" parent="." unique_id=1361245473 instance=ExtResource("16_lgrt7")]
-position = Vector2(5084.0005, -8863.001)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap9" parent="." unique_id=2043695262 instance=ExtResource("16_lgrt7")]
-position = Vector2(10683, -8346)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap10" parent="." unique_id=57901188 instance=ExtResource("16_lgrt7")]
-position = Vector2(9259, -9761)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap11" parent="." unique_id=935679621 instance=ExtResource("16_lgrt7")]
-position = Vector2(9018, -10914.001)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap12" parent="." unique_id=1746084744 instance=ExtResource("16_lgrt7")]
-position = Vector2(3115, -10019)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap13" parent="." unique_id=518957264 instance=ExtResource("16_lgrt7")]
-position = Vector2(5079, -10523)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap14" parent="." unique_id=956805049 instance=ExtResource("16_lgrt7")]
-position = Vector2(3115, -11681)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap15" parent="." unique_id=2020498306 instance=ExtResource("16_lgrt7")]
-position = Vector2(4191, -13338)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap16" parent="." unique_id=781102314 instance=ExtResource("16_lgrt7")]
-position = Vector2(5674, -12955)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap17" parent="." unique_id=1435714593 instance=ExtResource("16_lgrt7")]
-position = Vector2(6171, -11294.999)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="VenusFlyTrap18" parent="." unique_id=992546999 instance=ExtResource("16_lgrt7")]
-position = Vector2(7341.9995, -11932.001)
-rotation = 3.1415927
-scale = Vector2(1.2, 1.2)
-
-[node name="potato13" parent="." unique_id=1145013237 instance=ExtResource("6_4p75b")]
-position = Vector2(5338, -8964)
-
-[node name="potato14" parent="." unique_id=2083105348 instance=ExtResource("6_4p75b")]
-position = Vector2(10493, -8441)
-
-[node name="potato15" parent="." unique_id=708730766 instance=ExtResource("6_4p75b")]
-position = Vector2(6943, -9962)
-
-[node name="potato16" parent="." unique_id=1765169793 instance=ExtResource("6_4p75b")]
-position = Vector2(4552, -12422)
-
-[node name="potato17" parent="." unique_id=1290114126 instance=ExtResource("6_4p75b")]
-position = Vector2(3898, -13420)
-
-[node name="potato18" parent="." unique_id=1482833949 instance=ExtResource("6_4p75b")]
-position = Vector2(3503, -10126)
-
-[node name="potato19" parent="." unique_id=1492693001 instance=ExtResource("6_4p75b")]
-position = Vector2(9077, -9837)
 [node name="DarkArea" type="Node" parent="." unique_id=494880112]
-
-[node name="EditorTool" type="Node2D" parent="." unique_id=1713007199]
-script = ExtResource("20_itxlw")
-
-[node name="potato20" parent="." unique_id=2107781409 instance=ExtResource("6_4p75b")]
-position = Vector2(2821, -14343)
 
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_entered"]

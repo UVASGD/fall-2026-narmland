@@ -14,7 +14,10 @@ class_name Frog
 ## How hard a Narm touching the frog is launched on a big hop,
 ## relative to the frog's own big hop (1.0 = same speed as the frog)
 @export var narm_launch_multiplier := 1.2
+## When on, the frog only hops straight up and down and never drifts sideways
+@export var lock_x_movement := false
 
+var _locked_x_pos: float   # world x the torso is held at while locked
 var hop_count := 0
 var hops_till_big_hop := randi_range(2,4)
 var hop_queued := false
@@ -34,6 +37,7 @@ var leg_sprite_rest_transforms: Array[Transform2D] = []
 
 func _ready() -> void:
 	super._ready()
+	_locked_x_pos = torso.global_position.x
 
 	for i in joint_data.size():
 		joint_data[i] = joint_data[i].duplicate()
@@ -89,6 +93,11 @@ func _process(_delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
+	if lock_x_movement:
+		# Hold the torso on its column; the feet are sprung to it and follow
+		torso.linear_velocity.x = 0.0
+		torso.global_position.x = _locked_x_pos
+
 	var is_big_hop = (hop_count >= hops_till_big_hop)
 
 	if hop_queued and not hopping and is_landed:
@@ -120,6 +129,9 @@ func hop(strength: float, crouch_time: float, big_hop: bool) -> void:
 
 	if big_hop:
 		impulse = Vector2(direction * 0.25, -1.5).normalized() * strength
+
+	if lock_x_movement:
+		impulse = Vector2(0, -strength)   # straight up, same total strength
 
 	torso.apply_central_impulse(impulse * torso.mass)
 	feet.apply_central_impulse(impulse * feet.mass)

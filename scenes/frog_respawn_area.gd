@@ -22,3 +22,5 @@ func teleport_frog(frog: Frog) -> void:
 		part.global_position += offset
 		part.linear_velocity = Vector2.ZERO
 		part.angular_velocity = 0.0
+	# A frog with lock_x_movement would otherwise snap back to its old column
+	frog._locked_x_pos += offset.x

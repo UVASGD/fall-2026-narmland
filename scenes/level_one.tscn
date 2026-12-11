@@ -35,6 +35,7 @@
 [ext_resource type="AudioStream" uid="uid://3crkmwcuwvk0" path="res://assets/audio/NarmFrog1.mp3" id="32_3s2d1"]
 [ext_resource type="Script" uid="uid://bm021xcvqh83" path="res://scenes/canvas_modulate.gd" id="33_6yccm"]
 [ext_resource type="Script" uid="uid://btded0xdsgioy" path="res://scenes/frog_respawn_area.gd" id="34_frgrs"]
+[ext_resource type="PackedScene" uid="uid://d0y6bvjrd2u8o" path="res://scenes/water.tscn" id="36_hifet"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3g0d"]
 size = Vector2(2847, 171.5)
@@ -1210,6 +1211,10 @@ rotation = -7.841151
 position = Vector2(3853, -24384.998)
 rotation = -7.841151
 
+[node name="hinge177" parent="Hinges" unique_id=2126371149 instance=ExtResource("2_r4wdr")]
+position = Vector2(4339, -25033)
+rotation = -10.984995
+
 [node name="hinge161" parent="Hinges" unique_id=1040710714 instance=ExtResource("2_r4wdr")]
 position = Vector2(4331, -23833)
 rotation = -4.700652
@@ -1335,24 +1340,47 @@ position = Vector2(3796, -11674)
 
 [node name="Frog8" parent="Creatures" unique_id=1261287209 instance=ExtResource("20_rnkfl")]
 position = Vector2(1964, -12332)
+lock_x_movement = true
 
 [node name="Frog9" parent="Creatures" unique_id=1158628968 instance=ExtResource("20_rnkfl")]
 position = Vector2(5615, -16088)
 
+[node name="Frog17" parent="Creatures" unique_id=1425629400 instance=ExtResource("20_rnkfl")]
+position = Vector2(5919, -15993)
+lock_x_movement = true
+
 [node name="Frog10" parent="Creatures" unique_id=222639848 instance=ExtResource("20_rnkfl")]
-position = Vector2(6677, -19441)
+position = Vector2(6925, -19469)
+narm_launch_multiplier = 10.0
+lock_x_movement = true
+
+[node name="Frog18" parent="Creatures" unique_id=133566834 instance=ExtResource("20_rnkfl")]
+position = Vector2(958, -18620)
+lock_x_movement = true
 
 [node name="Frog11" parent="Creatures" unique_id=1546388979 instance=ExtResource("20_rnkfl")]
 position = Vector2(2355, -9622)
 
 [node name="Frog12" parent="Creatures" unique_id=89165360 instance=ExtResource("20_rnkfl")]
-position = Vector2(10443, -9307)
+position = Vector2(10443, -9305)
 
 [node name="Frog13" parent="Creatures" unique_id=1531360029 instance=ExtResource("20_rnkfl")]
-position = Vector2(3803, -13878)
+position = Vector2(3803, -13880)
 
 [node name="Frog14" parent="Creatures" unique_id=1024266451 instance=ExtResource("20_rnkfl")]
-position = Vector2(6144, -11821)
+position = Vector2(6144, -11819)
+
+[node name="Frog16" parent="Creatures" unique_id=131750427 instance=ExtResource("20_rnkfl")]
+position = Vector2(7288, -12044)
+lock_x_movement = true
+
+[node name="Frog19" parent="Creatures" unique_id=2093577046 instance=ExtResource("20_rnkfl")]
+position = Vector2(10551, -10568)
+lock_x_movement = true
+
+[node name="Frog15" parent="Creatures" unique_id=2137896698 instance=ExtResource("20_rnkfl")]
+position = Vector2(3529, -15019)
+lock_x_movement = true
 
 [node name="Light Friend" parent="Creatures" unique_id=320136509 instance=ExtResource("2_bhu28")]
 position = Vector2(4616, -4684)
@@ -1699,6 +1727,22 @@ position = Vector2(782, 308.00003)
 rotation = -3.1415925
 scale = Vector2(-1.3848999, -1.2079285)
 texture = ExtResource("31_ihnt8")
+
+[node name="Water" parent="." unique_id=24410860 instance=ExtResource("36_hifet")]
+position = Vector2(9983, -9620.999)
+scale = Vector2(26.878918, -28.471476)
+
+[node name="Water2" parent="." unique_id=590195066 instance=ExtResource("36_hifet")]
+position = Vector2(7443, -10428)
+scale = Vector2(47.862213, -28.471476)
+
+[node name="Water3" parent="." unique_id=769409844 instance=ExtResource("36_hifet")]
+position = Vector2(4051.0002, -9752.001)
+scale = Vector2(47.862213, -57.702904)
+
+[node name="Water4" parent="." unique_id=668600590 instance=ExtResource("36_hifet")]
+position = Vector2(5679, -11650)
+scale = Vector2(47.862213, -28.471476)
 
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_entered"]

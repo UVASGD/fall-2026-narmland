@@ -133,12 +133,12 @@ position = Vector2(344, 568)
 scale = Vector2(0.2, 3.04)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="floor8" unique_id=1353399603]
-position = Vector2(6.10352e-05, 1.90735e-06)
+position = Vector2(30.000061, -0.9868393)
 scale = Vector2(1, 1.25)
 shape = SubResource("RectangleShape2D_eeygk")
 
 [node name="ColorRect" type="Sprite2D" parent="floor8" unique_id=578796397]
-position = Vector2(163, 0)
+position = Vector2(159.99997, 1.3157883)
 scale = Vector2(5.72, 0.289475)
 texture = ExtResource("3_huwmc")
 
@@ -187,12 +187,12 @@ position = Vector2(824, 568)
 scale = Vector2(0.2, 3.04)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="floor10" unique_id=1918633339]
-position = Vector2(6.10352e-05, -0.328946)
+position = Vector2(-34.99994, 53.618423)
 scale = Vector2(1, 1.27632)
 shape = SubResource("RectangleShape2D_eeygk")
 
 [node name="ColorRect" type="Sprite2D" parent="floor10" unique_id=154621371]
-position = Vector2(163, 0)
+position = Vector2(135.00012, 51.644733)
 scale = Vector2(5.72, 0.289475)
 texture = ExtResource("3_huwmc")
 
@@ -529,7 +529,7 @@ mass = 0.1
 position = Vector2(1600, 395)
 
 [node name="Frog" parent="." unique_id=1108721984 instance=ExtResource("8_hh0fu")]
-position = Vector2(643, 372)
+position = Vector2(285, 788)
 
 [node name="pauseLayer" type="CanvasLayer" parent="." unique_id=1418032881]
 

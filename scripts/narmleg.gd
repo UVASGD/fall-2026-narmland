@@ -14,7 +14,7 @@ enum Side { LEFT, RIGHT }
 @export var kick_cooldown : float = 1.0   # seconds before the kick can fire again
 @export var other_leg : RigidBody2D          
 
-
+var trapped;
 var mouseEntered;
 var held := false
 

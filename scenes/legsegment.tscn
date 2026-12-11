@@ -11,7 +11,7 @@ size = Vector2(4.5, 5.5)
 
 [node name="legsegment" type="RigidBody2D" unique_id=1720691562]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 11
 input_pickable = true
 continuous_cd = 2
 angular_damp = 100.0

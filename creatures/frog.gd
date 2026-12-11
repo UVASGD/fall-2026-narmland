@@ -1,4 +1,5 @@
 extends "res://creatures/creature.gd"
+class_name Frog
 
 @onready var timer = $Timer
 @onready var torso: RigidBody2D = $Bodies/Torso
@@ -10,6 +11,9 @@ extends "res://creatures/creature.gd"
 @export var crouch_amount := 0.5
 @export var small_crouch_time := 0.1
 @export var big_crouch_time := 0.3
+## How hard a Narm touching the frog is launched on a big hop,
+## relative to the frog's own big hop (1.0 = same speed as the frog)
+@export var narm_launch_multiplier := 1.2
 
 var hop_count := 0
 var hops_till_big_hop := randi_range(2,4)
@@ -50,7 +54,7 @@ func _ready() -> void:
 
 	for b in bodies:
 		b.contact_monitor = true
-		b.max_contacts_reported = 4
+		b.max_contacts_reported = 8   # room for ground, own parts and a Narm on top
 
 	# To allow for crouching, although crouching not working for some reason
 	# torso.add_collision_exception_with(feet)
@@ -95,7 +99,7 @@ func _physics_process(delta: float) -> void:
 			hop_count = 0
 			hops_till_big_hop = randi_range(2, 4)
 		else:
-			hop(small_hop_strength, small_crouch_time, not is_big_hop)
+			hop(small_hop_strength, small_crouch_time, false)
 			hop_count += 1
 
 		timer.start(randf_range(2,4))
@@ -120,7 +124,26 @@ func hop(strength: float, crouch_time: float, big_hop: bool) -> void:
 	torso.apply_central_impulse(impulse * torso.mass)
 	feet.apply_central_impulse(impulse * feet.mass)
 
+	if big_hop:
+		launch_riders(impulse * narm_launch_multiplier)
+
 	hopping = false
+
+
+# Launch any Narm touching the frog along with it. The whole Narm gets the
+# same velocity change, so it flies as one piece instead of being torn apart.
+func launch_riders(velocity_change: Vector2) -> void:
+	var riders: Array[Narm] = []
+	for b in bodies:
+		for other in b.get_colliding_bodies():
+			var narm := other.get_parent() as Narm
+			if narm and not riders.has(narm):
+				riders.append(narm)
+
+	for narm in riders:
+		for part in narm.get_children():
+			if part is RigidBody2D:
+				part.apply_central_impulse(velocity_change * part.mass)
 
 
 # For springy physics. Can use base creature physics if thats preferred but

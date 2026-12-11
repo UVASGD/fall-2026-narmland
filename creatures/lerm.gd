@@ -9,6 +9,14 @@ class_name Lerm
 @export var launch_speed_boost: float = 1000.0
 @export var recover_time: float = 10
 @export var burrow_drag: float = 5
+
+@export_category("Chase Zone")
+## When on, the lerm only chases its target while the target is between
+## chase_min_y and chase_max_y (level 2 of level_one by default).
+@export var restrict_chase_to_zone: bool = false
+@export var chase_min_y: float = -15000.0
+@export var chase_max_y: float = -7000.0
+
 enum LermState
 {
 	BURROW,
@@ -75,9 +83,8 @@ func _physics_process(delta: float) -> void:
 			propel_head()
 		LermState.AIRBORNE:
 			if (check_bodypart_grounded(head)):
-				switch_state(LermState.RECOVER)
-				recovery_timer = recover_time
-			launch_head()
+					switch_state(LermState.RECOVER)
+					recovery_timer = recover_time
 		LermState.RECOVER:
 			recovery_timer -= delta
 			if(recovery_timer <= 0):
@@ -85,9 +92,14 @@ func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 
 func switch_state(newState : LermState):
+	if newState == currentState:
+				return
 	if debug_force_scale:
-		print("Switched Lerm State to " + str (newState))
+			print("Switched Lerm State to " + str(newState))
 	currentState = newState
+	if newState == LermState.AIRBORNE:
+			launch_head()
+
 func apply_burrow_buoyancy() -> void:
 	var gravity: float = ProjectSettings.get_setting(
 		"physics/2d/default_gravity"
@@ -110,8 +122,27 @@ func apply_burrow_buoyancy() -> void:
 
 		bp.apply_central_force(upward_force + drag_force)
 
+func ensure_target() -> bool:
+		if is_instance_valid(target):
+				return true
+		var narm := get_tree().get_first_node_in_group("narm") as Narm
+		if narm == null or not narm.is_inside_tree():
+				return false
+		target = narm.narm_body
+		return target != null
+
+
+func target_in_chase_zone() -> bool:
+	if not restrict_chase_to_zone:
+		return true
+	var y := target.global_position.y
+	return y > chase_min_y and y < chase_max_y
+
+
 func propel_head() -> void:
-	if target == null:
+	if not ensure_target():
+				return
+	if not target_in_chase_zone():
 		return
 
 	var direction := target.global_position - head.global_position

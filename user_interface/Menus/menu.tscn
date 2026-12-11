@@ -10,6 +10,74 @@
 [ext_resource type="Texture2D" uid="uid://bt7mbqu71db5m" path="res://assets/play_pressed.png" id="6_gkupd"]
 [ext_resource type="AudioStream" uid="uid://bvommql26rl30" path="res://resources/sounds/MenuSelect.mp3" id="6_qedtq"]
 [ext_resource type="Texture2D" uid="uid://cnvrbflpqhout" path="res://assets/credits_pressed.png" id="8_p7xjw"]
+[ext_resource type="AudioStream" uid="uid://nsj8uopgjh5r" path="res://assets/NarmTitleMusic.mp3" id="11_gkupd"]
+[ext_resource type="Script" uid="uid://buafosjvnr77h" path="res://user_interface/Menus/fade.gd" id="12_p7xjw"]
+[ext_resource type="Texture2D" uid="uid://bwivhvbk7ph17" path="res://assets/quit.png" id="13_quitn"]
+[ext_resource type="Texture2D" uid="uid://qagke0ybo1pf" path="res://assets/quit_pressed.png" id="14_quitp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkupd"]
+atlas = ExtResource("5_sbx0p")
+region = Rect2(140, 335, 450, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsuok"]
+atlas = ExtResource("6_gkupd")
+region = Rect2(140, 335, 450, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4y3xq"]
+atlas = ExtResource("6_gkupd")
+region = Rect2(140, 335, 450, 350)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crdn"]
+atlas = ExtResource("5_qedtq")
+region = Rect2(140, 670, 460, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crdp"]
+atlas = ExtResource("8_p7xjw")
+region = Rect2(140, 670, 460, 310)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quitn"]
+atlas = ExtResource("13_quitn")
+region = Rect2(140, 845, 460, 365)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quitp"]
+atlas = ExtResource("14_quitp")
+region = Rect2(140, 845, 460, 365)
+
+[sub_resource type="Animation" id="Animation_gkupd"]
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_p7xjw"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.98),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gsuok"]
+_data = {
+&"RESET": SubResource("Animation_gkupd"),
+&"fade_out": SubResource("Animation_p7xjw")
+}
 
 [node name="Menu" type="Control" unique_id=950786265]
 layout_mode = 3
@@ -36,38 +104,73 @@ theme = ExtResource("1_faya6")
 texture = ExtResource("3_ewiab")
 expand_mode = 5
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1002861310]
-layout_mode = 0
-offset_left = 59.0
-offset_top = 155.0
-offset_right = 185.0
-offset_bottom = 307.0
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PlayButton" parent="VBoxContainer2" unique_id=1287114013 instance=ExtResource("1_w750v")]
-layout_mode = 2
-texture_normal = ExtResource("5_sbx0p")
-texture_pressed = ExtResource("6_gkupd")
-texture_hover = ExtResource("6_gkupd")
-
-[node name="CreditsButton" parent="VBoxContainer2" unique_id=1497873146 instance=ExtResource("1_w750v")]
-layout_mode = 2
-texture_normal = ExtResource("5_qedtq")
-texture_pressed = ExtResource("8_p7xjw")
-texture_hover = ExtResource("8_p7xjw")
-
-[node name="ExitButton" parent="VBoxContainer2" unique_id=295882823 instance=ExtResource("1_w750v")]
-layout_mode = 2
-
 [node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=212696799]
 stream = ExtResource("5_ewiab")
 
 [node name="PlaySound" type="AudioStreamPlayer" parent="." unique_id=1603096528]
 stream = ExtResource("6_qedtq")
 
-[connection signal="pressed" from="VBoxContainer2/PlayButton" to="." method="_on_play_button_pressed"]
-[connection signal="pressed" from="VBoxContainer2/CreditsButton" to="." method="_on_option_button_pressed"]
-[connection signal="pressed" from="VBoxContainer2/CreditsButton" to="VBoxContainer2/CreditsButton" method="_on_pressed"]
-[connection signal="pressed" from="VBoxContainer2/ExitButton" to="." method="_on_exit_button_pressed"]
-[connection signal="pressed" from="VBoxContainer2/ExitButton" to="VBoxContainer2/ExitButton" method="_on_pressed"]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=50564237]
+position = Vector2(557, 352)
+stream = ExtResource("11_gkupd")
+autoplay = true
+parameters/looping = true
+
+[node name="PlayButton" parent="." unique_id=1287114013 instance=ExtResource("1_w750v")]
+custom_minimum_size = Vector2(180, 130)
+layout_mode = 0
+offset_left = 58.0
+offset_top = 180.0
+offset_right = 238.0
+offset_bottom = 310.0
+texture_normal = SubResource("AtlasTexture_gkupd")
+texture_pressed = SubResource("AtlasTexture_gsuok")
+texture_hover = SubResource("AtlasTexture_4y3xq")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CreditsButton" parent="." unique_id=1497873146 instance=ExtResource("1_w750v")]
+custom_minimum_size = Vector2(180, 130)
+layout_mode = 0
+offset_left = 65.0
+offset_top = 308.0
+offset_right = 245.0
+offset_bottom = 438.0
+texture_normal = SubResource("AtlasTexture_crdn")
+texture_pressed = SubResource("AtlasTexture_crdp")
+texture_hover = SubResource("AtlasTexture_crdp")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ExitButton" parent="." unique_id=295882823 instance=ExtResource("1_w750v")]
+custom_minimum_size = Vector2(180, 130)
+layout_mode = 0
+offset_left = 67.0
+offset_top = 398.0
+offset_right = 247.0
+offset_bottom = 528.0
+texture_normal = SubResource("AtlasTexture_quitn")
+texture_pressed = SubResource("AtlasTexture_quitp")
+texture_hover = SubResource("AtlasTexture_quitp")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="fade" type="Node2D" parent="." unique_id=427119155]
+script = ExtResource("12_p7xjw")
+
+[node name="ColorRect" type="ColorRect" parent="fade" unique_id=170725463]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(29.600002, 17.12)
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="fade" unique_id=388074725]
+libraries/ = SubResource("AnimationLibrary_gsuok")
+speed_scale = 0.5
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CreditsButton" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="CreditsButton" to="CreditsButton" method="_on_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="ExitButton" method="_on_pressed"]

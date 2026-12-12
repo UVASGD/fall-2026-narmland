@@ -27,13 +27,19 @@ func _draw() -> void:
 		return
 
 # Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func _enter_tree() -> void:
+	# Move to the checkpoint here, not in _ready: _enter_tree runs before the
+	# children's, so the bodies and the camera start at the checkpoint.
+	# In _ready the camera had already started at the old spot near (0, 0),
+	# and the level 1 background reset Global.level to 1 before it caught up
 	if Global.level == 1:
 		global_position = Vector2(500, 72)
 	elif Global.level == 2:
 		global_position = Vector2(8787.879, -7960.996)
 	elif Global.level == 3:
 		global_position = Vector2(1750, -19500)
+
+func _ready() -> void:
 	for child in get_children():
 		if child is RigidBody2D:
 			rigidbody_children.append(child)

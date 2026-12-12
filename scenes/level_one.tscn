@@ -1430,8 +1430,8 @@ script = ExtResource("16_w4tp6")
 
 [node name="narm_npc4" parent="Creatures" unique_id=1731581057 instance=ExtResource("15_4i3tx")]
 modulate = Color(1, 0.50306934, 0.26820222, 0.99215686)
-position = Vector2(4065, -25298)
-rotation = -0.8993954
+position = Vector2(4083.999, -25294.998)
+rotation = -0.8495859
 script = ExtResource("16_w4tp6")
 
 [node name="Potatoes" type="Node" parent="Creatures" unique_id=1273562933]
@@ -1668,7 +1668,7 @@ parameters/looping = true
 position = Vector2(8082, -6750)
 stream = ExtResource("14_xrbqg")
 autoplay = true
-max_distance = 5580.0
+max_distance = 3000.0
 parameters/looping = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Audio" unique_id=1474103667]

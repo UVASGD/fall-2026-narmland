@@ -5,6 +5,7 @@ extends Node2D
 var cam_node
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.level = 1
 	narm_revive() # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

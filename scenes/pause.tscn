@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ck2nn64e74ym8"]
 
 [ext_resource type="Script" uid="uid://bd7x7a70vmwi1" path="res://scenes/pause_menu.gd" id="1_r8yp4"]
+[ext_resource type="AudioStream" uid="uid://c3lypau8y2u5d" path="res://resources/sounds/MenuHover.mp3" id="2_r8yp4"]
 
 [node name="Control" type="Control" unique_id=869540310]
 layout_mode = 3
@@ -66,4 +67,10 @@ layout_mode = 2
 tooltip_text = "quit the game"
 text = "let me out"
 
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=626006221]
+stream = ExtResource("2_r8yp4")
+
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Unpause Button" to="." method="_on_unpause_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Options Button" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Start Menu Button" to="." method="_on_start_menu_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Quit Button" to="." method="_on_quit_button_pressed"]

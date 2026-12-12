@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bqxjbaxtqlmlw"]
+
+[ext_resource type="Texture2D" uid="uid://bgbhhh27abfex" path="res://assets/creditsScreen.png" id="1_v53c6"]
+[ext_resource type="Script" uid="uid://dn7s6brryq74q" path="res://user_interface/Menus/credits_scene.gd" id="1_xnd4g"]
+
+[node name="credits_scene" type="Node2D" unique_id=1626778185]
+script = ExtResource("1_xnd4g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=829748903]
+position = Vector2(582, 322.99997)
+scale = Vector2(0.8052178, 0.73767567)
+texture = ExtResource("1_v53c6")
+
+[node name="Button" type="Button" parent="." unique_id=443250697]
+custom_minimum_size = Vector2(5, 5)
+offset_left = 61.0
+offset_top = 571.0
+offset_right = 106.0
+offset_bottom = 602.0
+scale = Vector2(2.069304, 1.9289488)
+text = "Back"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

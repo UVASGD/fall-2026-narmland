@@ -53,7 +53,8 @@ func _input(event: InputEvent) -> void:
 					other_leg.set_meta("base_mass", other_leg.mass)
 					other_leg.mass *= 10.0   # 100 is very hard on the solver
 			held = true
-			if is_instance_valid(hinge_joint):
+			# A Venus fly trap holds the foot until a potato frees it
+			if is_instance_valid(hinge_joint) and not trapped:
 				hinge_joint.node_b = NodePath("")
 		else:
 			face.change_face("smile")
@@ -69,7 +70,8 @@ func _input(event: InputEvent) -> void:
 
 
 func attach_to(hinge: Area2D) -> void:
-	if not is_instance_valid(hinge_joint):
+	# Don't let a hinge take the foot out of a Venus fly trap
+	if not is_instance_valid(hinge_joint) or trapped:
 		return
 	hinge_joint.global_position = hinge.global_position
 	hinge_joint.node_b = hinge.get_parent().get_path()

@@ -4,14 +4,12 @@ extends RigidBody2D
 
 const AWAKE = preload("res://assets/lightbug.png")
 const SLEEP = preload("res://assets/lightbug_sleep.png")
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+
+@export var still_speed := 10.0
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if linear_velocity != Vector2(0, 0):
-		sprite_texture.texture = SLEEP
-	else:
+func _process(_delta: float) -> void:
+	if linear_velocity.length() > still_speed:
 		sprite_texture.texture = AWAKE
+	else:
+		sprite_texture.texture = SLEEP

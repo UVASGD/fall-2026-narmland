@@ -33,9 +33,20 @@ func narm_revive() -> void:
 
 func _on_end_area_body_entered(body: Node2D) -> void:
 	if body.name.begins_with("narmbody"):
-		get_tree().change_scene_to_file("res://user_interface/Menus/end_screen.tscn")
+		go_to_end_screen()
 
 
 func _on_end_area_2_body_entered(body: Node2D) -> void:
 	if body.name.begins_with("narmbody"):
-		get_tree().change_scene_to_file("res://user_interface/Menus/end_screen.tscn")
+		go_to_end_screen()
+
+
+func go_to_end_screen() -> void:
+	# change_scene_to_file removes this level from the tree right away, so a
+	# second trigger in the same frame would find get_tree() == null
+	if not is_inside_tree():
+		return
+	get_tree().change_scene_to_file("res://user_interface/Menus/end_screen.tscn")
+
+
+	

@@ -36,6 +36,7 @@
 [ext_resource type="Script" uid="uid://bm021xcvqh83" path="res://scenes/canvas_modulate.gd" id="33_6yccm"]
 [ext_resource type="Script" uid="uid://btded0xdsgioy" path="res://scenes/frog_respawn_area.gd" id="34_frgrs"]
 [ext_resource type="PackedScene" uid="uid://d0y6bvjrd2u8o" path="res://scenes/water.tscn" id="36_hifet"]
+[ext_resource type="Script" uid="uid://cw6omjf6tafqo" path="res://scripts/pause_button.gd" id="38_s7orf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3g0d"]
 size = Vector2(2847, 171.5)
@@ -1364,6 +1365,10 @@ position = Vector2(5615, -16088)
 position = Vector2(5919, -15993)
 lock_x_movement = true
 
+[node name="Frog20" parent="Creatures" unique_id=1977407766 instance=ExtResource("20_rnkfl")]
+position = Vector2(6347, -15621)
+lock_x_movement = true
+
 [node name="Frog10" parent="Creatures" unique_id=222639848 instance=ExtResource("20_rnkfl")]
 position = Vector2(6925, -19469)
 narm_launch_multiplier = 5.0
@@ -1751,12 +1756,12 @@ scale = Vector2(-1.3848999, -1.2079285)
 texture = ExtResource("31_ihnt8")
 
 [node name="Water" parent="." unique_id=24410860 instance=ExtResource("36_hifet")]
-position = Vector2(9983, -9620.999)
-scale = Vector2(26.878918, -28.471476)
+position = Vector2(9993, -9446.001)
+scale = Vector2(40.551937, -39.04083)
 
 [node name="Water2" parent="." unique_id=590195066 instance=ExtResource("36_hifet")]
 position = Vector2(7443, -10428)
-scale = Vector2(47.862213, -28.471476)
+scale = Vector2(47.862213, -29.156721)
 
 [node name="Water3" parent="." unique_id=769409844 instance=ExtResource("36_hifet")]
 position = Vector2(4051.0002, -9752.001)
@@ -1782,6 +1787,16 @@ collision_mask = 4
 position = Vector2(-359, -3)
 shape = SubResource("RectangleShape2D_hifet")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=741571850]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1262987484]
+offset_left = 1094.0
+offset_top = 2.0
+offset_right = 1149.0
+offset_bottom = 33.0
+text = "Pause"
+script = ExtResource("38_s7orf")
+
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_exited"]
@@ -1791,5 +1806,5 @@ shape = SubResource("RectangleShape2D_hifet")
 [connection signal="body_entered" from="DarkArea/Area2D" to="DarkArea/CanvasModulate" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="DarkArea/Area2D" to="DarkArea/CanvasModulate" method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="EndArea" to="." method="_on_end_area_body_entered"]
-[connection signal="body_entered" from="EndArea2" to="." method="_on_end_area_body_entered"]
 [connection signal="body_entered" from="EndArea2" to="." method="_on_end_area_2_body_entered"]
+[connection signal="pressed" from="CanvasLayer/Button" to="CanvasLayer/Button" method="_on_pressed"]

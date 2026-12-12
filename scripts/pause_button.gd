@@ -8,16 +8,17 @@ var pause_scene = PAUSE_SCENE.instantiate()
 func _ready() -> void:
 	pause_scene.name = "pauseScene"
 	pause_scene.position = Vector2(0, 0)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	pause_scene.pause_button = self
 
 
 func _on_pressed() -> void:
 	print("game paused")
 	hide()
 	pause_scene.show()
-	get_tree().current_scene.get_node("pauseLayer").add_child(pause_scene)
+	get_parent().add_child(pause_scene)
 	get_tree().paused = true
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(pause_scene) and not pause_scene.is_inside_tree():
+		pause_scene.queue_free()

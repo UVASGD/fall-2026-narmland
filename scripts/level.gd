@@ -29,3 +29,13 @@ func narm_revive() -> void:
 				if cam is Camera2D:
 					cam_node = cam 
 	add_child(narmInstance)
+
+
+func _on_end_area_body_entered(body: Node2D) -> void:
+	if body.name.begins_with("narmbody"):
+		get_tree().change_scene_to_file("res://user_interface/Menus/end_screen.tscn")
+
+
+func _on_end_area_2_body_entered(body: Node2D) -> void:
+	if body.name.begins_with("narmbody"):
+		get_tree().change_scene_to_file("res://user_interface/Menus/end_screen.tscn")

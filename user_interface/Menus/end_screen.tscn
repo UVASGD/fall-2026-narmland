@@ -6,6 +6,32 @@
 [ext_resource type="PackedScene" uid="uid://cr4ro8cvp5lm8" path="res://user_interface/Buttons/play_button.tscn" id="4_3j50t"]
 [ext_resource type="AudioStream" uid="uid://c3lypau8y2u5d" path="res://resources/sounds/MenuHover.mp3" id="5_p3s30"]
 [ext_resource type="AudioStream" uid="uid://bvommql26rl30" path="res://resources/sounds/MenuSelect.mp3" id="6_swl1y"]
+[ext_resource type="Script" uid="uid://buafosjvnr77h" path="res://user_interface/Menus/fade.gd" id="7_w0wfe"]
+
+[sub_resource type="Animation" id="Animation_gkupd"]
+length = 10.0
+
+[sub_resource type="Animation" id="Animation_p7xjw"]
+resource_name = "fade_out"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uos70"]
+_data = {
+&"RESET": SubResource("Animation_gkupd"),
+&"fade_out": SubResource("Animation_p7xjw")
+}
 
 [node name="Menu" type="Control" unique_id=950786265]
 layout_mode = 3
@@ -57,6 +83,19 @@ stream = ExtResource("5_p3s30")
 
 [node name="PlaySound" type="AudioStreamPlayer" parent="." unique_id=1603096528]
 stream = ExtResource("6_swl1y")
+
+[node name="fade" type="Node2D" parent="." unique_id=1017675701]
+script = ExtResource("7_w0wfe")
+
+[node name="ColorRect" type="ColorRect" parent="fade" unique_id=1339369310]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(29.600002, 17.12)
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="fade" unique_id=799510905]
+libraries/ = SubResource("AnimationLibrary_uos70")
+speed_scale = 0.5
 
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="ExitButton" to="ExitButton" method="_on_pressed"]

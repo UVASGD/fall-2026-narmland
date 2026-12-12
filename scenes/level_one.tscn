@@ -46,6 +46,9 @@ size = Vector2(2344.375, 2280.125)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_frgrs"]
 size = Vector2(900, 450)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hifet"]
+size = Vector2(482.125, 288.5)
+
 [node name="LevelOne" type="Node2D" unique_id=1595829608]
 script = ExtResource("1_t18mc")
 
@@ -1204,24 +1207,36 @@ position = Vector2(3869, -22261.998)
 rotation = -7.841151
 
 [node name="hinge159" parent="Hinges" unique_id=1173521779 instance=ExtResource("2_r4wdr")]
-position = Vector2(3847.9998, -23360)
-rotation = -7.841151
+position = Vector2(4340, -23399.998)
+rotation = -10.943402
 
 [node name="hinge160" parent="Hinges" unique_id=1062589587 instance=ExtResource("2_r4wdr")]
-position = Vector2(3853, -24384.998)
-rotation = -7.841151
+position = Vector2(4209, -24566)
+rotation = -4.682031
 
 [node name="hinge177" parent="Hinges" unique_id=2126371149 instance=ExtResource("2_r4wdr")]
 position = Vector2(4339, -25033)
 rotation = -10.984995
 
+[node name="hinge179" parent="Hinges" unique_id=566167851 instance=ExtResource("2_r4wdr")]
+position = Vector2(3857, -25042.998)
+rotation = -7.897462
+
+[node name="hinge180" parent="Hinges" unique_id=1615734376 instance=ExtResource("2_r4wdr")]
+position = Vector2(3853, -25436.002)
+rotation = -7.897462
+
 [node name="hinge161" parent="Hinges" unique_id=1040710714 instance=ExtResource("2_r4wdr")]
-position = Vector2(4331, -23833)
-rotation = -4.700652
+position = Vector2(4295, -24045)
+rotation = 0.0062788725
 
 [node name="hinge162" parent="Hinges" unique_id=1490393824 instance=ExtResource("2_r4wdr")]
-position = Vector2(4345.9995, -22935.998)
+position = Vector2(4347, -22688)
 rotation = -4.700652
+
+[node name="hinge178" parent="Hinges" unique_id=1820735672 instance=ExtResource("2_r4wdr")]
+position = Vector2(3856, -23020)
+rotation = -7.8194447
 
 [node name="hinge163" parent="Hinges" unique_id=1638627562 instance=ExtResource("2_r4wdr")]
 position = Vector2(5365, -17007.002)
@@ -1351,7 +1366,7 @@ lock_x_movement = true
 
 [node name="Frog10" parent="Creatures" unique_id=222639848 instance=ExtResource("20_rnkfl")]
 position = Vector2(6925, -19469)
-narm_launch_multiplier = 10.0
+narm_launch_multiplier = 5.0
 lock_x_movement = true
 
 [node name="Frog18" parent="Creatures" unique_id=133566834 instance=ExtResource("20_rnkfl")]
@@ -1368,7 +1383,8 @@ position = Vector2(10443, -9305)
 position = Vector2(3803, -13880)
 
 [node name="Frog14" parent="Creatures" unique_id=1024266451 instance=ExtResource("20_rnkfl")]
-position = Vector2(6144, -11819)
+position = Vector2(6346, -11440)
+lock_x_movement = true
 
 [node name="Frog16" parent="Creatures" unique_id=131750427 instance=ExtResource("20_rnkfl")]
 position = Vector2(7288, -12044)
@@ -1405,6 +1421,12 @@ script = ExtResource("16_w4tp6")
 modulate = Color(9.529888e-06, 0.8046408, 0.1193654, 0.99215686)
 position = Vector2(2948, -18249.002)
 rotation = -0.7679739
+script = ExtResource("16_w4tp6")
+
+[node name="narm_npc4" parent="Creatures" unique_id=1731581057 instance=ExtResource("15_4i3tx")]
+modulate = Color(1, 0.50306934, 0.26820222, 0.99215686)
+position = Vector2(4065, -25298)
+rotation = -0.8993954
 script = ExtResource("16_w4tp6")
 
 [node name="Potatoes" type="Node" parent="Creatures" unique_id=1273562933]
@@ -1714,7 +1736,7 @@ shape = SubResource("RectangleShape2D_sf2mx")
 
 [node name="Level2FrogRespawn" type="Area2D" parent="Frog Respawns" unique_id=1082736451]
 position = Vector2(6144, -10430)
-scale = Vector2(12.800002, 1)
+scale = Vector2(9.09406, 0.43347284)
 collision_layer = 0
 collision_mask = 8
 script = ExtResource("34_frgrs")
@@ -1744,6 +1766,22 @@ scale = Vector2(47.862213, -57.702904)
 position = Vector2(5679, -11650)
 scale = Vector2(47.862213, -28.471476)
 
+[node name="EndArea" type="Area2D" parent="." unique_id=591129336]
+position = Vector2(3956, -25736)
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndArea" unique_id=208002099]
+position = Vector2(638, 3)
+shape = SubResource("RectangleShape2D_hifet")
+
+[node name="EndArea2" type="Area2D" parent="." unique_id=609603354]
+position = Vector2(3956, -25736)
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndArea2" unique_id=956180440]
+position = Vector2(-359, -3)
+shape = SubResource("RectangleShape2D_hifet")
+
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Potato Respawns/Area2D" to="Potato Respawns/Area2D" method="_on_body_exited"]
@@ -1752,3 +1790,6 @@ scale = Vector2(47.862213, -28.471476)
 [connection signal="body_exited" from="Area2D2" to="Area2D2" method="_on_body_exited"]
 [connection signal="body_entered" from="DarkArea/Area2D" to="DarkArea/CanvasModulate" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="DarkArea/Area2D" to="DarkArea/CanvasModulate" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="EndArea" to="." method="_on_end_area_body_entered"]
+[connection signal="body_entered" from="EndArea2" to="." method="_on_end_area_body_entered"]
+[connection signal="body_entered" from="EndArea2" to="." method="_on_end_area_2_body_entered"]

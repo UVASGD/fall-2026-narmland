@@ -25,7 +25,9 @@ func _physics_process(_delta: float) -> void:
 	pass
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	if not Input.is_mouse_button_pressed(_my_button()):
+	# Use our own held flag: in the web build the browser can lose a button
+	# release, and Input.is_mouse_button_pressed() then stays true forever
+	if not held:
 		return
 
 	var to_target := get_global_mouse_position() - state.transform.origin
@@ -39,34 +41,53 @@ func _my_button() -> MouseButton:
 	return MOUSE_BUTTON_LEFT if side == Side.LEFT else MOUSE_BUTTON_RIGHT
 
 
+func _my_button_mask() -> MouseButtonMask:
+	return MOUSE_BUTTON_MASK_LEFT if side == Side.LEFT else MOUSE_BUTTON_MASK_RIGHT
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == _my_button():
 		face.change_face("curious")
 		if event.pressed:
-			# Only add weight if that foot isn't already on a hinge,
-			# and never save an inflated mass as the base
-			if other_leg and not other_leg.has_meta("base_mass"):
-				# The joint is freed when the Narm dies, so check it before using it
-				var other_joint = other_leg.get("hinge_joint")
-				var anchored : bool = is_instance_valid(other_joint) and not other_joint.node_b.is_empty()
-				if not anchored:
-					other_leg.set_meta("base_mass", other_leg.mass)
-					other_leg.mass *= 10.0   # 100 is very hard on the solver
-			held = true
-			# A Venus fly trap holds the foot until a potato frees it
-			if is_instance_valid(hinge_joint) and not trapped:
-				hinge_joint.node_b = NodePath("")
+			grab()
 		else:
-			face.change_face("smile")
-			held = false
-			if other_leg and other_leg.has_meta("base_mass"):
-				other_leg.mass = other_leg.get_meta("base_mass")
-				other_leg.remove_meta("base_mass")
-			# The leg may still be inside a hinge area, where body_entered won't fire again
-			for area in get_tree().get_nodes_in_group("hinge"):
-				if area.overlaps_body(self):
-					attach_to(area)
-					break
+			release()
+	
+	elif event is InputEventMouseMotion and held and not (event.button_mask & _my_button_mask()):
+		release()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and held:
+		release()
+
+
+func grab() -> void:
+	# Only add weight if that foot isn't already on a hinge,
+	# and never save an inflated mass as the base
+	if other_leg and not other_leg.has_meta("base_mass"):
+		var other_joint = other_leg.get("hinge_joint")
+		var anchored : bool = is_instance_valid(other_joint) and not other_joint.node_b.is_empty()
+		if not anchored:
+			other_leg.set_meta("base_mass", other_leg.mass)
+			other_leg.mass *= 10.0   # 100 is very hard on the solver
+	held = true
+
+	if is_instance_valid(hinge_joint) and not trapped:
+		hinge_joint.node_b = NodePath("")
+
+
+func release() -> void:
+	face.change_face("smile")
+	held = false
+	if other_leg and other_leg.has_meta("base_mass"):
+		other_leg.mass = other_leg.get_meta("base_mass")
+		other_leg.remove_meta("base_mass")
+	# The leg may still be inside a hinge area, where body_entered won't fire again
+	for area in get_tree().get_nodes_in_group("hinge"):
+		if area.overlaps_body(self):
+			attach_to(area)
+			break
 
 
 func attach_to(hinge: Area2D) -> void:

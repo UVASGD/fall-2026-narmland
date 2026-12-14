@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bh2lcv3o1yw5h" path="res://scripts/hinge.gd" id="1_fhynr"]
 [ext_resource type="Texture2D" uid="uid://bqvffhtg1lco3" path="res://assets/hinge.png" id="2_ni13c"]
+[ext_resource type="AudioStream" uid="uid://dh0i5u48epr3q" path="res://assets/audio/hinge_connect.mp3" id="3_uukuo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0dw5h"]
 size = Vector2(20, 13.0508)
@@ -27,6 +28,10 @@ shape = SubResource("RectangleShape2D_0dw5h")
 position = Vector2(5.93807, 4.35029)
 scale = Vector2(0.230887, 0.133084)
 texture = ExtResource("2_ni13c")
+
+[node name="HingeSound" type="AudioStreamPlayer" parent="." unique_id=170616546]
+stream = ExtResource("3_uukuo")
+volume_db = -0.81
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]
